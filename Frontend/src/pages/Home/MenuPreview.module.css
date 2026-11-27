@@ -1,0 +1,194 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.wave {
+  margin-top: 20px;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: var(--fs-sub);
+  font-weight: 500;
+  color: var(--color-text-faint);
+  transition: color var(--dur) var(--ease);
+}
+
+.tab:hover {
+  color: var(--color-ink);
+}
+
+.tabBar {
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: transparent;
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.tabActive {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.tabActive .tabBar {
+  width: 52px;
+  background: var(--color-orange);
+}
+
+/* ---------- Dish grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.dish {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-cream);
+  box-shadow: var(--shadow-card);
+  animation: rise 0.4s var(--ease) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.dishText {
+  flex: none;
+  height: 168px;
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.dishName {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--fs-dish);
+  line-height: 1.15;
+}
+
+.dishNameLong {
+  font-size: 24px;
+}
+
+.dishDesc {
+  font-size: var(--fs-caption);
+  color: var(--color-text-muted);
+}
+
+.dishPrice {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--fs-sub);
+  color: var(--color-teal-dark);
+}
+
+.rule {
+  height: 3px;
+  background: var(--color-teal);
+  opacity: 0.55;
+}
+
+.dishMedia {
+  position: relative;
+  flex: 1 0 300px;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+.dishImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 100%;
+}
+
+.dishBadge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+/* ---------- Footer row ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 56px;
+}
+
+.divider {
+  width: 1px;
+  height: 32px;
+  margin: 0 8px;
+  background: var(--color-line-strong);
+}
+
+@media (max-width: 760px) {
+  .head {
+    margin-bottom: 40px;
+    gap: 24px;
+  }
+  .tabs {
+    gap: 4px 22px;
+  }
+  .tab {
+    font-size: 22px;
+  }
+  .dishText {
+    height: auto;
+    min-height: 150px;
+  }
+  .dishMedia {
+    flex-basis: 240px;
+    min-height: 240px;
+  }
+  .foot {
+    margin-top: 40px;
+  }
+  .foot > a:first-child {
+    width: 100%;
+  }
+  .divider {
+    display: none;
+  }
+}

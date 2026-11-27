@@ -1,0 +1,51 @@
+.card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.square {
+  border-radius: var(--radius-input);
+}
+
+.cream {
+  background: var(--color-cream);
+}
+
+.dark {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-ink);
+}
+
+.butter {
+  background: var(--color-butter);
+}
+
+.sand {
+  background: var(--color-sand-deep);
+  box-shadow: none;
+}
+
+.pad_md {
+  padding: 32px;
+}
+.pad_lg {
+  padding: 36px;
+}
+.pad_xl {
+  padding: 44px;
+}
+
+@media (max-width: 760px) {
+  .pad_md,
+  .pad_lg {
+    padding: 24px;
+  }
+  .pad_xl {
+    padding: 24px 20px;
+  }
+}

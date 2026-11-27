@@ -1,0 +1,60 @@
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: var(--fs-body);
+}
+
+.name {
+  font-weight: 500;
+}
+
+.nameStrong {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.leader {
+  flex: 1 1 auto;
+  min-width: 20px;
+  border-bottom: 1px dotted var(--color-line-strong);
+  transform: translateY(-4px);
+}
+
+.dark .leader {
+  border-bottom-color: rgba(205, 188, 162, 0.5);
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.price_serif {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--color-teal-dark);
+}
+.dark .price_serif {
+  color: var(--color-apricot);
+}
+
+.price_sans {
+  font-weight: 600;
+  color: var(--color-teal-dark);
+}
+
+.price_day {
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-nav);
+  color: var(--color-amber-ink);
+}
+
+.desc {
+  margin-top: 4px;
+  max-width: 88%;
+  font-size: var(--fs-caption);
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}

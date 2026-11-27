@@ -1,0 +1,37 @@
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label);
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-badge);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.apricot {
+  background: var(--color-apricot);
+  color: var(--color-ink);
+}
+
+.teal {
+  background: var(--color-teal);
+  color: var(--color-on-accent);
+}
+
+.orange {
+  background: var(--color-orange);
+  color: var(--color-on-accent);
+}
+
+.dark {
+  background: var(--color-on-accent);
+  color: var(--color-apricot);
+}
+
+.butter {
+  padding: 6px 12px;
+  background: var(--color-butter);
+  color: var(--color-amber-ink);
+}

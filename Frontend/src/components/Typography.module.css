@@ -1,0 +1,98 @@
+/* ---------- Eyebrow ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-eyebrow);
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-teal);
+}
+
+.eyebrow_teal {
+  color: var(--color-teal-dark);
+}
+
+.eyebrow_onDark {
+  color: var(--color-teal);
+}
+
+.eyebrow_hero {
+  gap: 12px;
+  font-size: var(--fs-caption);
+  color: var(--color-white);
+  margin-bottom: 20px;
+}
+.eyebrow_hero .dot {
+  width: 9px;
+  height: 9px;
+  background: var(--color-orange);
+}
+
+/* ---------- Titles ---------- */
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+.title em {
+  font-weight: 400;
+}
+
+.hero {
+  font-size: var(--fs-hero);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.heroPage {
+  font-size: var(--fs-hero-page);
+  font-weight: 600;
+  line-height: 0.98;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero em,
+.heroPage em {
+  font-weight: 500;
+}
+
+.display {
+  font-size: var(--fs-display);
+  line-height: 1;
+}
+
+.section {
+  font-size: var(--fs-section);
+}
+
+.accent em {
+  color: var(--color-apricot);
+}
+
+/* ---------- Wave ---------- */
+.wave {
+  margin-top: 24px;
+}
+
+/* ---------- Label ---------- */
+.label {
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-label);
+  color: var(--color-text-muted);
+}

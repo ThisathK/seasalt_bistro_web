@@ -1,0 +1,50 @@
+.container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.section {
+  position: relative;
+}
+
+.inner {
+  position: relative;
+}
+
+.panel {
+  margin-left: var(--panel-inset);
+  margin-right: var(--panel-inset);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+.sand {
+  background: var(--color-sand-deep);
+}
+
+.butter {
+  background: var(--color-butter);
+}
+
+.dark {
+  background: var(--color-ink-deep);
+  color: var(--color-on-dark);
+  box-shadow: 0 30px 60px -40px rgba(46, 31, 20, 0.5);
+}
+
+.pad_md {
+  padding-top: var(--section-md);
+  padding-bottom: var(--section-md);
+}
+.pad_lg {
+  padding-top: var(--section-lg);
+  padding-bottom: var(--section-lg);
+}
+.pad_xl {
+  padding-top: var(--section-xl);
+  padding-bottom: var(--section-xl);
+}

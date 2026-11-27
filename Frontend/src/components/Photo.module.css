@@ -1,0 +1,38 @@
+.photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--color-parchment);
+}
+
+.card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery {
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.soft {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-photo);
+}
+
+.dark {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-photo-dark);
+}
+
+.none {
+  border-radius: 0;
+}
+
+@media (max-width: 760px) {
+  .card,
+  .dark,
+  .gallery {
+    border-radius: var(--radius-md);
+  }
+}

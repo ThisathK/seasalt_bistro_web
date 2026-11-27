@@ -1,0 +1,106 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-button);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Sizes ---------- */
+.sm {
+  height: 46px;
+  padding: 0 26px;
+}
+.md {
+  height: 52px;
+}
+.lg {
+  height: 56px;
+}
+.xl {
+  height: 58px;
+  padding: 0 32px;
+  font-size: 13px;
+}
+
+/* ---------- Variants ---------- */
+.orange,
+.orange:hover {
+  background: var(--color-orange);
+  color: var(--color-on-accent);
+}
+.orange.glow {
+  box-shadow: 0 14px 28px -14px rgba(255, 159, 28, 0.8);
+}
+
+.cream,
+.cream:hover {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.dark,
+.dark:hover {
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+}
+.dark .arrow {
+  color: var(--color-apricot);
+}
+.dark .icon {
+  color: var(--color-teal);
+}
+.dark.glow {
+  box-shadow: 0 14px 28px -14px rgba(46, 31, 20, 0.7);
+}
+
+.teal,
+.teal:hover {
+  background: var(--color-teal);
+  color: var(--color-teal-on);
+}
+.teal.glow {
+  box-shadow: 0 14px 28px -14px rgba(46, 196, 182, 0.9);
+}
+
+.icon,
+.arrow {
+  flex: none;
+}
+
+/* Long labels (e.g. Russian) wrap instead of overflowing on phones */
+@media (max-width: 760px) {
+  .button {
+    white-space: normal;
+    padding: 0 22px;
+    min-height: 52px;
+    height: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .sm {
+    min-height: 46px;
+  }
+}

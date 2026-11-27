@@ -1,0 +1,77 @@
+.visit > div {
+  padding-bottom: var(--section-lg);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px 40px;
+  margin-bottom: 48px;
+}
+
+.phone {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: var(--fs-section);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 56px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.infoValue {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+}
+
+.social {
+  flex-wrap: wrap;
+}
+
+.socialBtn,
+.socialBtn:hover {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-shadow: 0 10px 22px -10px rgba(46, 31, 20, 0.3);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.socialBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -10px rgba(46, 31, 20, 0.38);
+}
+
+@media (max-width: 760px) {
+  .head {
+    margin-bottom: 36px;
+  }
+  .info {
+    gap: 20px 32px;
+  }
+}

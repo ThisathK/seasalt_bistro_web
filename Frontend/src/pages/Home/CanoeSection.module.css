@@ -1,0 +1,155 @@
+.canoe {
+  margin-bottom: var(--section-lg);
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+}
+
+.copy {
+  flex: 1 1 440px;
+  min-width: 0;
+}
+
+.title {
+  font-size: clamp(44px, 4.7vw, 68px);
+  line-height: 1.02;
+}
+
+.lead {
+  margin-top: 28px;
+  max-width: 520px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--color-on-dark-muted);
+}
+
+.steps {
+  margin-top: 40px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 580px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line-on-dark);
+}
+
+.stepNum {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-teal);
+}
+
+.stepText {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--fs-item);
+  line-height: 1.15;
+}
+
+.dayPrice {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 540px;
+  padding: 20px 24px;
+  border-radius: 22px;
+  background: rgba(255, 191, 105, 0.1);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--color-on-dark-soft);
+}
+
+.dayBadge {
+  flex: none;
+  align-self: center;
+  padding: 8px 14px;
+  font-size: var(--fs-label-sm);
+}
+
+.gallery {
+  flex: 1.15 1 520px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.main {
+  grid-column: span 3;
+  height: 600px;
+}
+
+.stack {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.upper {
+  height: 360px;
+}
+
+.lower {
+  height: 222px;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    gap: 48px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .step {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .dayPrice {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 20px;
+  }
+  .dayBadge {
+    align-self: flex-start;
+  }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .main {
+    grid-column: 1 / -1;
+    height: 320px;
+  }
+  .stack {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .upper,
+  .lower {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 200px;
+  }
+}
