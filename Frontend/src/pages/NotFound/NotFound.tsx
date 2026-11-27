@@ -1,10 +1,11 @@
 import { Button, PageHero } from '../../components';
-import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { pages } from '../../data/seo';
 import { img } from '../../data/images';
 import { T } from '../../i18n/T';
 
 export default function NotFound() {
-  useDocumentTitle({ en: 'Page not found — Seasalt Bistro', ru: 'Страница не найдена — Seasalt Bistro' });
+  usePageMeta(pages.notFound);
   return (
     <PageHero
       image={img.canoeNight}

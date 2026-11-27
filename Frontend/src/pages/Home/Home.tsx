@@ -1,4 +1,5 @@
-import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { pages } from '../../data/seo';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { CanoeSection } from './CanoeSection';
 import { GallerySection } from './GallerySection';
@@ -11,7 +12,7 @@ import { StorySection } from './StorySection';
 import { VisitSection } from './VisitSection';
 
 export default function Home() {
-  useDocumentTitle({ en: 'Seasalt Bistro — Fresh seafood in Unawatuna', ru: 'Seasalt Bistro — свежие морепродукты в Унаватуне' });
+  usePageMeta(pages.home);
   const revealRef = useScrollReveal<HTMLDivElement>();
 
   return (

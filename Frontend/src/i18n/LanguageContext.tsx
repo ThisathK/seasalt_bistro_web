@@ -1,7 +1,13 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';
 import { LanguageContext, type Lang, type LanguageContextValue } from './context';
 
 const STORAGE_KEY = 'seasalt-lang';
+
+/* The choice lives in localStorage. Prerendered HTML is always English, so the
+   server snapshot is 'en': React hydrates the English markup first, then
+   switches to the stored language — no hydration mismatch. */
+
+const listeners = new Set<() => void>();
 
 function readStoredLang(): Lang {
   try {
@@ -11,17 +17,29 @@ function readStoredLang(): Lang {
   }
 }
 
+let current: Lang | null = null;
+
+const langStore = {
+  subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+  getSnapshot: (): Lang => (current ??= readStoredLang()),
+  getServerSnapshot: (): Lang => 'en',
+};
+
 /** Holds the EN / RU choice for the whole site and remembers it per browser. */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(readStoredLang);
+  const lang = useSyncExternalStore(langStore.subscribe, langStore.getSnapshot, langStore.getServerSnapshot);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
+    current = next;
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       /* storage unavailable — language still switches for this visit */
     }
+    listeners.forEach((l) => l());
   }, []);
 
   useEffect(() => {

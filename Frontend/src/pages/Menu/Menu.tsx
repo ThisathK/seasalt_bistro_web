@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Badge, Button, Card, Container, DeliveryButtons, Icon, PageHero, PriceRow } from '../../components';
-import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { pages } from '../../data/seo';
 import { img } from '../../data/images';
 import { menuCategories, type MenuCategory } from '../../data/menu';
 import { useLang } from '../../i18n/context';
@@ -56,7 +57,7 @@ function CategoryCard({ category }: { category: MenuCategory }) {
 
 export default function Menu() {
   const { t } = useLang();
-  useDocumentTitle({ en: 'Menu — Seasalt Bistro', ru: 'Меню — Seasalt Bistro' });
+  usePageMeta(pages.menu);
   const revealRef = useScrollReveal<HTMLDivElement>();
 
   return (

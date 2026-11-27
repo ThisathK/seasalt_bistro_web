@@ -1,11 +1,12 @@
 import { BrandIcon, Button, Card, ChipToggle, Container, Eyebrow, Label, PageHero, Photo, Section, SectionTitle, TextField } from '../../components';
-import { useDocumentTitle } from '../../hooks/useDocumentTitle';
+import { usePageMeta } from '../../hooks/usePageMeta';
+import { pages } from '../../data/seo';
 import { img } from '../../data/images';
 import { site } from '../../data/site';
 import { useLang } from '../../i18n/context';
 import { T } from '../../i18n/T';
 import type { MouseEvent } from 'react';
-import { GROUP_SIZES, QUICK_SIZES, todayISO, useGroupBooking, useTableBooking, type BookingField, type Meal } from './useBookingForms';
+import { GROUP_SIZES, QUICK_SIZES, useGroupBooking, useToday, useTableBooking, type BookingField, type Meal } from './useBookingForms';
 import styles from './Reservations.module.css';
 import { reveal, useScrollReveal } from '../../hooks/useScrollReveal';
 
@@ -60,7 +61,7 @@ function TableBooking() {
         })
       : undefined;
   const tableHasErrors = Object.keys(b.errors).length > 0;
-  const today = todayISO();
+  const today = useToday();
 
   return (
     <Section id="table" pad="none" innerClassName={styles.tableSection}>
@@ -108,7 +109,7 @@ function TableBooking() {
             <TextField
               id="table-date"
               type="date"
-              min={today}
+              min={today || undefined}
               required
               label={<T en="DATE" ru="ДАТА" />}
               value={b.date}
@@ -255,7 +256,7 @@ function GroupBooking() {
   const { lang, t } = useLang();
   const ru = lang === 'ru';
   const g = useGroupBooking(lang);
-  const today = todayISO();
+  const today = useToday();
 
   return (
     <Section id="groups" tone="butter" pad="md">
@@ -322,7 +323,7 @@ function GroupBooking() {
             <TextField
               id="group-date"
               type="date"
-              min={today}
+              min={today || undefined}
               required
               label={<T en="DATE" ru="ДАТА" />}
               value={g.date}
@@ -399,7 +400,7 @@ function GroupBooking() {
 }
 
 export default function Reservations() {
-  useDocumentTitle({ en: 'Reservations — Seasalt Bistro', ru: 'Бронирование — Seasalt Bistro' });
+  usePageMeta(pages.reservations);
   const revealRef = useScrollReveal<HTMLDivElement>();
 
   return (

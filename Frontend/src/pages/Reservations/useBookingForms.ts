@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { site, whatsappLink } from '../../data/site';
 import type { Bilingual, Lang } from '../../i18n/context';
 
@@ -64,6 +64,16 @@ export function todayISO(): string {
   const d = new Date();
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
   return d.toISOString().slice(0, 10);
+}
+
+const noSubscribe = () => () => {};
+
+/**
+ * Today's date for the date pickers' `min`. Empty in the prerendered HTML
+ * (built on another day), filled in as soon as the page hydrates.
+ */
+export function useToday(): string {
+  return useSyncExternalStore(noSubscribe, todayISO, () => '');
 }
 
 /* ---------- Table booking (up to 14 guests) ---------- */
