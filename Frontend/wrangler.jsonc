@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers — static assets only (no Worker script).
+  // Deploy: npm run build && npx wrangler deploy
+  "name": "seasalt-bistro",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Vite's build output (vite.config.ts doesn't override build.outDir).
+    "directory": "./dist",
+    // Every route is prerendered, so unknown URLs get dist/404.html with a 404 status.
+    "not_found_handling": "404-page",
+    // Serve dist/menu/index.html at /menu (no trailing slash), matching the
+    // canonical URLs and sitemap. /menu/ redirects to /menu.
+    "html_handling": "drop-trailing-slash"
+  }
+}
