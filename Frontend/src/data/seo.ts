@@ -1,4 +1,6 @@
 import type { Bilingual } from '../i18n/context';
+import devilDanceImage from '../assets/images/devil-dance-performance.webp';
+import { featuredEvent } from './events';
 import { publishedFaq } from './faq';
 import { menuCategories } from './menu';
 import { site } from './site';
@@ -108,6 +110,23 @@ export function restaurantJsonLd(): Record<string, unknown> {
   };
 }
 
+/** schema.org Event for the featured live performance on the home page. */
+export function eventJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DanceEvent',
+    name: `${featuredEvent.name.en} at ${site.name}`,
+    description: featuredEvent.description.en,
+    startDate: featuredEvent.startDate,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: absoluteUrl(devilDanceImage),
+    url: absoluteUrl('/#events'),
+    location: { '@id': `${SITE_URL}/#restaurant` },
+    organizer: { '@id': `${SITE_URL}/#restaurant` },
+  };
+}
+
 /** schema.org FAQPage — mirrors the questions shown on the home page. */
 export function faqJsonLd(): Record<string, unknown> {
   return {
@@ -179,6 +198,9 @@ export function headTags(page: PageMeta): string {
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${jsonForScript(restaurantJsonLd())}</script>`,
   ];
+  if (page.path === pages.home.path) {
+    tags.push(`<script type="application/ld+json">${jsonForScript(eventJsonLd())}</script>`);
+  }
   if (page.path === pages.home.path && publishedFaq.length > 0) {
     tags.push(`<script type="application/ld+json">${jsonForScript(faqJsonLd())}</script>`);
   }

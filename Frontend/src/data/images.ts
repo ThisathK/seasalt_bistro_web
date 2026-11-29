@@ -16,6 +16,7 @@ import coupleDining from '../assets/images/couple-dining.webp';
 import crabCurry from '../assets/images/crab-curry.webp';
 import crabPrawnPlatter from '../assets/images/crab-prawn-platter.webp';
 import dessertLanterns from '../assets/images/dessert-lanterns.webp';
+import devilDance from '../assets/images/devil-dance-performance.webp';
 import eggsBenedict from '../assets/images/eggs-benedict.webp';
 import flatWhite from '../assets/images/flat-white.webp';
 import glazedLobster from '../assets/images/glazed-lobster.webp';
@@ -66,6 +67,7 @@ export const img = {
   crabCurry,
   crabPrawnPlatter,
   dessertLanterns,
+  devilDance,
   eggsBenedict,
   flatWhite,
   glazedLobster,
