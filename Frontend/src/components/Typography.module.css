@@ -85,6 +85,11 @@
   color: var(--color-apricot);
 }
 
+/* Home hero: light teal reads better than apricot over the warm photo on phones */
+.accent.hero em {
+  color: var(--color-teal-light);
+}
+
 /* ---------- Wave ---------- */
 .wave {
   margin-top: 24px;
