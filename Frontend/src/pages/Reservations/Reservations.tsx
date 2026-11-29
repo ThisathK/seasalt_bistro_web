@@ -230,7 +230,7 @@ function TableBooking() {
             <T en="YOUR WHATSAPP MESSAGE" ru="ВАШЕ СООБЩЕНИЕ В WHATSAPP" />
           </div>
           <div className={styles.previewBubble} aria-live="polite">
-            {b.message}
+            <MessagePreview text={b.message} />
           </div>
           <ol className={styles.howTo}>
             {[
@@ -283,7 +283,7 @@ function GroupBooking() {
               <T en="Ask us about set menus and seafood platters for the group" ru="Спросите о сет-меню и сетах морепродуктов для группы" />
             </li>
             <li>
-              <T en="[Coach parking details]" ru="[Информация о парковке автобуса]" />
+              <T en="Coach parking will be informed" ru="Информация о парковке автобуса будет предоставлена" />
             </li>
           </ul>
         </div>
@@ -387,7 +387,7 @@ function GroupBooking() {
             <T en="MESSAGE PREVIEW" ru="ПРЕДПРОСМОТР СООБЩЕНИЯ" />
           </Label>
           <div className={styles.groupBubble} aria-live="polite">
-            {g.message}
+            <MessagePreview text={g.message} />
           </div>
           <p className={styles.hint}>
             <T
@@ -450,5 +450,16 @@ export default function Reservations() {
       <GroupBooking />
       <div className={styles.spacer} />
     </div>
+  );
+}
+
+/** Shows a WhatsApp message as WhatsApp will: *text* becomes bold. Everything stays plain React text. */
+function MessagePreview({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*[^*\n]+\*)/).map((part, i) =>
+        part.length > 2 && part.startsWith('*') && part.endsWith('*') ? <strong key={i}>{part.slice(1, -1)}</strong> : part,
+      )}
+    </>
   );
 }

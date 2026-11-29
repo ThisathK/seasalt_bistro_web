@@ -15,7 +15,8 @@ function isSnowSeason(): boolean {
   const md = (now.getMonth() + 1) * 100 + now.getDate();
   const start = SEASON.start.month * 100 + SEASON.start.day;
   const end = SEASON.end.month * 100 + SEASON.end.day;
-  return md >= start || md <= end; // the window wraps over New Year
+  // A window like 15 Dec – 6 Jan wraps over New Year; 15 Dec – 31 Dec doesn't.
+  return start <= end ? md >= start && md <= end : md >= start || md <= end;
 }
 
 const noSubscribe = () => () => {};

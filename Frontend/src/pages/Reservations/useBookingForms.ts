@@ -113,8 +113,8 @@ export function useTableBooking(lang: Lang) {
     const nm = name || (ru ? '[имя]' : '[name]');
     const mealLabel = meal === 'breakfast' ? (ru ? 'завтрак' : 'breakfast') : ru ? 'основное меню' : 'full menu';
     return ru
-      ? `Здравствуйте, Seasalt Bistro! Хочу забронировать столик на ${size} чел.\nДата: ${d}\nВремя: ${tm} (${mealLabel})\nИмя: ${nm}${notes ? `\nПожелания: ${notes}` : ''}`
-      : `Hello Seasalt Bistro! I would like to reserve a table for ${size} ${size === 1 ? 'guest' : 'guests'}.\nDate: ${d}\nTime: ${tm} (${mealLabel})\nName: ${nm}${notes ? `\nRequests: ${notes}` : ''}`;
+      ? `Здравствуйте, Seasalt Bistro! Хочу забронировать столик на ${size} чел.\n*Дата:* ${d}\n*Время:* ${tm} (${mealLabel})\n*Имя:* ${nm}${notes ? `\n*Пожелания:* ${notes}` : ''}`
+      : `Hello Seasalt Bistro! I would like to reserve a table for ${size} ${size === 1 ? 'guest' : 'guests'}.\n*Date:* ${d}\n*Time:* ${tm} (${mealLabel})\n*Name:* ${nm}${notes ? `\n*Requests:* ${notes}` : ''}`;
   }, [lang, size, date, meal, time, name, notes]);
 
   return {
@@ -170,8 +170,8 @@ export function useGroupBooking(lang: Lang) {
     const tm = time || (ru ? '[время]' : '[time]');
     const nm = name || (ru ? '[название группы]' : '[group name]');
     return ru
-      ? `Здравствуйте, Seasalt Bistro! Запрос групповой брони.\nГостей: ${size}\nДата: ${d}\nПрибытие: около ${tm}\nГруппа / тур: ${nm}${notes ? `\nДетали: ${notes}` : ''}`
-      : `Hello Seasalt Bistro! Group booking request.\nGuests: ${size}\nDate: ${d}\nArriving around: ${tm}\nGroup / tour: ${nm}${notes ? `\nDetails: ${notes}` : ''}`;
+      ? `Здравствуйте, Seasalt Bistro! Запрос групповой брони.\n*Гостей:* ${size}\n*Дата:* ${d}\n*Прибытие:* около ${tm}\n*Группа / тур:* ${nm}${notes ? `\n*Детали:* ${notes}` : ''}`
+      : `Hello Seasalt Bistro! Group booking request.\n*Guests:* ${size}\n*Date:* ${d}\n*Arriving around:* ${tm}\n*Group / tour:* ${nm}${notes ? `\n*Details:* ${notes}` : ''}`;
   }, [lang, size, date, time, name, notes]);
 
   return {
