@@ -209,6 +209,7 @@ function TableBooking() {
               size="xl"
               brand="whatsapp"
               glow
+              hover="orange"
             >
               <T en="CONTINUE ON WHATSAPP" ru="ПРОДОЛЖИТЬ В WHATSAPP" />
             </Button>
@@ -369,6 +370,7 @@ function GroupBooking() {
               size="xl"
               brand="whatsapp"
               glow
+              hover="orange"
             >
               <T en="REQUEST GROUP BOOKING ON WHATSAPP" ru="ЗАПРОСИТЬ ГРУППОВУЮ БРОНЬ В WHATSAPP" />
             </Button>

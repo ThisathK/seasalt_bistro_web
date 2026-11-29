@@ -106,7 +106,7 @@ export function Header() {
         </nav>
         <div className={styles.drawerFoot}>
           <LanguageToggle />
-          <Button to="/reservations" variant="orange" size="md" icon="calendar">
+          <Button to="/reservations" variant="orange" size="md" icon="calendar" onClick={() => setOpen(false)}>
             {reserveLabel}
           </Button>
         </div>

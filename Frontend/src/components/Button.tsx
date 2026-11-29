@@ -26,7 +26,7 @@ interface BaseProps {
 
 type ButtonProps = BaseProps &
   (
-    | { to: string; href?: never; onClick?: never; type?: never; ariaCurrent?: 'page' }
+    | { to: string; href?: never; onClick?: () => void; type?: never; ariaCurrent?: 'page' }
     /** `onClick` may call `e.preventDefault()` to stop navigation (e.g. form not valid yet). */
     | { href: string; to?: never; onClick?: (e: MouseEvent<HTMLAnchorElement>) => void; type?: never; ariaCurrent?: never }
     | { onClick?: () => void; type?: 'button' | 'submit'; to?: never; href?: never; ariaCurrent?: never; as?: never }
@@ -53,7 +53,7 @@ export function Button(props: ButtonProps) {
 
   if ('to' in props && props.to) {
     return (
-      <Link to={props.to} className={cls} aria-current={props.ariaCurrent}>
+      <Link to={props.to} onClick={props.onClick} className={cls} aria-current={props.ariaCurrent}>
         {content}
       </Link>
     );

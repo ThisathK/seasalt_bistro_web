@@ -7,7 +7,8 @@ interface PageHeroProps {
   image: string;
   imageAlt: string;
   imagePosition?: string;
-  eyebrow: ReactNode;
+  /** Small label above the title (omitted on the Home hero). */
+  eyebrow?: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
   /** `landing` = tall Home hero with bottom fade; `page` = shorter hero with side fade. */
@@ -60,7 +61,7 @@ export function PageHero({
 
       <div className={styles.content}>
         <div className={styles.copy}>
-          <Eyebrow tone="hero">{eyebrow}</Eyebrow>
+          {eyebrow && <Eyebrow tone="hero">{eyebrow}</Eyebrow>}
           <SectionTitle as="h1" size={variant === 'landing' ? 'hero' : 'heroPage'} accent>
             {title}
           </SectionTitle>

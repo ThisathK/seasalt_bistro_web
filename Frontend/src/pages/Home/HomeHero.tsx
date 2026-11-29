@@ -10,7 +10,6 @@ export function HomeHero() {
       variant="landing"
       image={img.heroDiningRoom}
       imageAlt="The open-air dining room at Seasalt Bistro under woven lanterns"
-      eyebrow={<T en="FRESH SEAFOOD · UNAWATUNA" ru="СВЕЖИЕ МОРЕПРОДУКТЫ · УНАВАТУНА" />}
       title={
         <T
           en={<>The ocean's finest, <em>steps from the sea</em></>}
@@ -28,7 +27,7 @@ export function HomeHero() {
           <Button to="/#menu" variant="orange">
             <T en="EXPLORE THE SEAFOOD" ru="МЕНЮ МОРЕПРОДУКТОВ" />
           </Button>
-          <Button to="/reservations" variant="cream" icon="calendar" hover="orange">
+          <Button to="/reservations" variant="cream" icon="calendar" hover="teal">
             <T en="RESERVE A TABLE" ru="ЗАБРОНИРОВАТЬ СТОЛИК" />
           </Button>
         </>
