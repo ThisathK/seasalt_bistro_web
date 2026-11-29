@@ -8,7 +8,6 @@ export type IconName =
   | 'arrowLeft'
   | 'calendar'
   | 'bag'
-  | 'scooter'
   | 'clock'
   | 'takeaway'
   | 'waves'
@@ -60,14 +59,6 @@ export function Icon({ name, size = 18, strokeWidth, ...rest }: IconProps) {
         <svg width={size} height={size} viewBox="0 0 24 24" {...common} strokeWidth={strokeWidth ?? 1.8}>
           <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" />
           <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-        </svg>
-      );
-    case 'scooter':
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" {...common} strokeWidth={strokeWidth ?? 1.8}>
-          <circle cx="6" cy="17" r="3" />
-          <circle cx="18" cy="17" r="3" />
-          <path d="M6 17h3l3-7h4l2 7M12 10l-2-3H7" />
         </svg>
       );
     case 'clock':

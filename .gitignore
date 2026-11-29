@@ -1,0 +1,13 @@
+# Secrets — never commit. Keep real values in Frontend/.env.local (local)
+# and in the host's environment variables (production).
+.env
+.env.*
+!.env.example
+
+# OS / editor junk
+.DS_Store
+
+# Dependencies and build output (Frontend/.gitignore covers these too)
+node_modules/
+dist/
+dist-server/

@@ -1,5 +1,6 @@
 import { site } from '../data/site';
 import { T } from '../i18n/T';
+import { BrandIcon } from './BrandIcon';
 import { Icon } from './Icon';
 import styles from './DeliveryButtons.module.css';
 
@@ -21,7 +22,7 @@ export function DeliveryButtons({ size = 'md', className }: DeliveryButtonsProps
         </span>
       </a>
       <a href={site.delivery.pickMe} target="_blank" rel="noopener noreferrer" aria-label="Order on PickMe Food" className={cls('pickme')}>
-        <Icon name="scooter" size={18} />
+        <BrandIcon name="pickme" size={22} />
         <span>
           <T en="Order on" ru="Заказать в" /> <strong className={styles.pickmeName}>PickMe Food</strong>
         </span>

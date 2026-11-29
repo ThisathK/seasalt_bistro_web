@@ -24,4 +24,7 @@ dist-server
 *.sln
 *.sw?
 
-.env.local
+# Secrets — never commit
+.env
+.env.*
+!.env.example
