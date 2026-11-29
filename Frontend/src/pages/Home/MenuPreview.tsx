@@ -85,7 +85,7 @@ export function MenuPreview() {
       </div>
 
       <div className={styles.foot} {...reveal()}>
-        <Button to="/menu" variant="dark" arrow>
+        <Button to="/menu" variant="dark" hover="orange" arrow>
           <T en="FULL MENU" ru="ВСЁ МЕНЮ" />
         </Button>
         <span aria-hidden="true" className={styles.divider} />

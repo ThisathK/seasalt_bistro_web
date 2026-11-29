@@ -4,7 +4,7 @@ import { BrandIcon, type BrandName } from './BrandIcon';
 import { Icon, type IconName } from './Icon';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'orange' | 'cream' | 'dark' | 'teal';
+export type ButtonVariant = 'orange' | 'cream' | 'dark' | 'teal' | 'white';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
 interface BaseProps {
@@ -18,6 +18,8 @@ interface BaseProps {
   arrow?: boolean;
   /** Add the coloured drop shadow used on primary calls to action. */
   glow?: boolean;
+  /** Background colour on hover / keyboard focus (default: the variant's own colour). */
+  hover?: 'orange' | 'teal';
   className?: string;
   children: ReactNode;
 }
@@ -34,8 +36,9 @@ type ButtonProps = BaseProps &
 
 /** Pill button — renders a router Link (`to`), an external link (`href`) or a <button>. */
 export function Button(props: ButtonProps) {
-  const { variant = 'orange', size = 'md', icon, brand, arrow, glow, className, children } = props;
-  const cls = [styles.button, styles[variant], styles[size], glow && styles.glow, className]
+  const { variant = 'orange', size = 'md', icon, brand, arrow, glow, hover, className, children } = props;
+  const hoverCls = hover === 'orange' ? styles.hoverOrange : hover === 'teal' ? styles.hoverTeal : undefined;
+  const cls = [styles.button, styles[variant], styles[size], glow && styles.glow, hoverCls, className]
     .filter(Boolean)
     .join(' ');
 

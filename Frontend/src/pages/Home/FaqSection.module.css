@@ -11,6 +11,18 @@
   gap: 18px;
 }
 
+/* "Got any / Questions?" on two lines, the second heavier */
+.titleLight,
+.titleBold {
+  display: block;
+}
+.titleLight {
+  font-weight: 400;
+}
+.titleBold {
+  font-weight: 700;
+}
+
 .list {
   border-top: 1px solid var(--color-line);
 }

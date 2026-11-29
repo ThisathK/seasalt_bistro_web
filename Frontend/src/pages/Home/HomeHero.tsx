@@ -28,7 +28,7 @@ export function HomeHero() {
           <Button to="/#menu" variant="orange">
             <T en="EXPLORE THE SEAFOOD" ru="МЕНЮ МОРЕПРОДУКТОВ" />
           </Button>
-          <Button to="/reservations" variant="cream" icon="calendar">
+          <Button to="/reservations" variant="cream" icon="calendar" hover="orange">
             <T en="RESERVE A TABLE" ru="ЗАБРОНИРОВАТЬ СТОЛИК" />
           </Button>
         </>

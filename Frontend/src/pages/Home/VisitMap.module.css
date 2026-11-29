@@ -97,8 +97,11 @@
   bottom: 40px;
 }
 
-.overlay:hover .directions {
+.overlay:hover .directions,
+.overlay:focus-visible .directions {
   transform: translateY(-1px);
+  background: var(--color-orange);
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 760px) {

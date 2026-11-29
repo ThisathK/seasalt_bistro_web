@@ -17,6 +17,7 @@ export function Header() {
 
   const isHome = pathname === '/';
   const isReservations = pathname === '/reservations';
+  const isMenu = pathname === '/menu';
 
   // Lock page scroll and listen for Escape while the drawer is open.
   // (Every drawer link closes it on click, so navigation never leaves it open.)
@@ -60,7 +61,8 @@ export function Header() {
           <Button
             to={isReservations ? '/reservations#table' : '/reservations'}
             ariaCurrent={isReservations ? 'page' : undefined}
-            variant={isHome ? 'cream' : 'orange'}
+            variant={isHome ? 'cream' : isMenu ? 'white' : 'orange'}
+            hover={isHome || isMenu ? 'orange' : undefined}
             size="sm"
             className={styles.reserve}
           >

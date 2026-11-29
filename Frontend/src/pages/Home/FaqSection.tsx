@@ -22,7 +22,10 @@ export function FaqSection() {
             <T en="GOOD TO KNOW" ru="ПОЛЕЗНО ЗНАТЬ" />
           </Eyebrow>
           <SectionTitle id="faq-title">
-            <T en="Questions, answered" ru="Частые вопросы" />
+            <T
+              en={<><span className={styles.titleLight}>Got any</span> <span className={styles.titleBold}>Questions?</span></>}
+              ru={<><span className={styles.titleLight}>Остались</span> <span className={styles.titleBold}>вопросы?</span></>}
+            />
           </SectionTitle>
         </div>
 

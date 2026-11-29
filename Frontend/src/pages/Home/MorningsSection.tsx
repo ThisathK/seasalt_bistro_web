@@ -86,7 +86,7 @@ export function MorningsSection() {
         </ul>
 
         <div className={styles.ctaBlock}>
-          <Button to="/reservations#groups" variant="orange" size="lg" icon="bus" arrow glow>
+          <Button to="/reservations#groups" variant="orange" size="lg" icon="bus" arrow glow hover="teal">
             <T en="GROUP & COACH RESERVATIONS" ru="БРОНЬ ДЛЯ ГРУПП И АВТОБУСОВ" />
           </Button>
           <span className={styles.ctaNote}>

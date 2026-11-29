@@ -85,6 +85,40 @@
   box-shadow: 0 14px 28px -14px rgba(46, 196, 182, 0.9);
 }
 
+.white,
+.white:hover {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+/* ---------- Hover colours (override the variant on hover / keyboard focus) ---------- */
+.hoverOrange:hover,
+.hoverOrange:focus-visible {
+  background: var(--color-orange);
+  color: var(--color-on-accent);
+}
+.hoverTeal:hover,
+.hoverTeal:focus-visible {
+  background: var(--color-teal);
+  color: var(--color-teal-on);
+}
+.hoverOrange:hover .arrow,
+.hoverOrange:hover .icon,
+.hoverOrange:focus-visible .arrow,
+.hoverOrange:focus-visible .icon,
+.hoverTeal:hover .arrow,
+.hoverTeal:hover .icon,
+.hoverTeal:focus-visible .arrow,
+.hoverTeal:focus-visible .icon {
+  color: inherit;
+}
+.hoverOrange.glow:hover {
+  box-shadow: 0 14px 28px -14px rgba(255, 159, 28, 0.8);
+}
+.hoverTeal.glow:hover {
+  box-shadow: 0 14px 28px -14px rgba(46, 196, 182, 0.9);
+}
+
 .icon,
 .arrow {
   flex: none;
