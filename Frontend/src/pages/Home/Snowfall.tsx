@@ -1,0 +1,60 @@
+import { useSyncExternalStore, type CSSProperties } from 'react';
+import styles from './Snowfall.module.css';
+
+/**
+ * Light snowfall over the home page during the Christmas season.
+ * Purely decorative: no pointer events, hidden from screen readers, and off
+ * for visitors who prefer reduced motion (see the CSS).
+ */
+
+/** Season window, inclusive: 25 Nov – 6 Jan (months are 1-based). */
+const SEASON = { start: { month: 11, day: 25 }, end: { month: 1, day: 6 } };
+
+function isSnowSeason(): boolean {
+  const now = new Date();
+  const md = (now.getMonth() + 1) * 100 + now.getDate();
+  const start = SEASON.start.month * 100 + SEASON.start.day;
+  const end = SEASON.end.month * 100 + SEASON.end.day;
+  return md >= start || md <= end; // the window wraps over New Year
+}
+
+const noSubscribe = () => () => {};
+
+/** Fixed pseudo-random layout so the flakes look scattered but never change between renders. */
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+}
+
+const FLAKE_COUNT = 36;
+const rand = seeded(1224);
+const flakes = Array.from({ length: FLAKE_COUNT }, () => {
+  const size = 2 + rand() * 3.5; // 2–5.5px
+  return {
+    '--x': `${(rand() * 100).toFixed(2)}vw`,
+    '--size': `${size.toFixed(1)}px`,
+    '--opacity': (0.35 + rand() * 0.45).toFixed(2),
+    '--fall': `${(14 + rand() * 14).toFixed(1)}s`, // slow: 14–28s top to bottom
+    '--delay': `${(-rand() * 28).toFixed(1)}s`, // negative: already mid-fall on load
+    '--sway': `${(12 + rand() * 26).toFixed(0)}px`,
+    '--sway-dur': `${(3.5 + rand() * 3).toFixed(1)}s`,
+  } as CSSProperties;
+});
+
+export function Snowfall() {
+  // Client-only (server snapshot false), so the prerendered HTML never contains it.
+  const active = useSyncExternalStore(noSubscribe, isSnowSeason, () => false);
+  if (!active) return null;
+
+  return (
+    <div aria-hidden="true" className={styles.snow}>
+      {flakes.map((style, i) => (
+        <span key={i} className={styles.flake} style={style}>
+          <span className={styles.dot} />
+        </span>
+      ))}
+    </div>
+  );
+}

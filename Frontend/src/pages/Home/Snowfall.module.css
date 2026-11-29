@@ -1,0 +1,64 @@
+/* Full-viewport layer above the page (and header) that never blocks clicks */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+  animation: fadeIn 2s ease-out both;
+}
+
+/* Outer span falls; inner dot sways side to side */
+.flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  animation: fall var(--fall) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.dot {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--opacity);
+  /* faint edge so flakes still read over the light sand sections */
+  box-shadow: 0 0 3px rgba(46, 31, 20, 0.22);
+  animation: sway var(--sway-dur) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(0, calc(100vh + 24px), 0);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(var(--sway) * -0.5));
+  }
+  to {
+    transform: translateX(calc(var(--sway) * 0.5));
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Fewer flakes on phones */
+@media (max-width: 760px) {
+  .flake:nth-child(2n) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    display: none;
+  }
+}

@@ -10,6 +10,7 @@ import { MenuPreview } from './MenuPreview';
 import { MorningsSection } from './MorningsSection';
 import { PillarsBand } from './PillarsBand';
 import { ReviewsSection } from './ReviewsSection';
+import { Snowfall } from './Snowfall';
 import { StorySection } from './StorySection';
 import { VisitSection } from './VisitSection';
 
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     // display: contents — the wrapper only scopes the scroll reveal, it adds no box
     <div ref={revealRef} style={{ display: 'contents' }}>
+      <Snowfall />
       <HomeHero />
       <StorySection />
       <CanoeSection />
