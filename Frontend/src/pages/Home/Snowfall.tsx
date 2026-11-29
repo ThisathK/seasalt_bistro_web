@@ -7,8 +7,8 @@ import styles from './Snowfall.module.css';
  * for visitors who prefer reduced motion (see the CSS).
  */
 
-/** Season window, inclusive: 25 Nov – 6 Jan (months are 1-based). */
-const SEASON = { start: { month: 11, day: 25 }, end: { month: 1, day: 6 } };
+/** Season window, inclusive: 15 Dec – 31 Dec (months are 1-based). */
+const SEASON = { start: { month: 12, day: 15 }, end: { month: 12, day: 31 } };
 
 function isSnowSeason(): boolean {
   const now = new Date();

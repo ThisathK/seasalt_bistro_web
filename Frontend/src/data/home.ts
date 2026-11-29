@@ -111,7 +111,7 @@ export const dishes: Dish[] = [
     categories: ['desserts'],
     name: { en: 'Seasalt Parfait', ru: 'Парфе Seasalt' },
     description: { en: 'Layered cream, biscuit crumb', ru: 'Нежный крем, бисквитная крошка' },
-    price: { en: 'LKR [PRICE]', ru: '[ЦЕНА] LKR' },
+    price: { en: 'LKR 1500', ru: '1500 LKR' },
     image: img.parfait,
   },
 ];
