@@ -1,40 +1,155 @@
 @import './theme.css';
 
-/* ---------- Self-hosted fonts (UI/Fonts) ---------- */
+/* ---------- Self-hosted fonts (UI/Fonts) ----------
+   Each font is split by script. The browser downloads only the files whose
+   unicode-range a page actually uses: English pages need just the latin
+   files; switching to Russian fetches the cyrillic ones. */
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('../assets/fonts/CormorantGaramond-Variable.woff2') format('woff2');
+  src: url('../assets/fonts/CormorantGaramond-Variable.latin.woff2') format('woff2');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: 'Cormorant Garamond';
-  src: url('../assets/fonts/CormorantGaramond-Italic-Variable.woff2') format('woff2');
+  src: url('../assets/fonts/CormorantGaramond-Variable.latin-ext.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CD, U+02CE-02D7, U+02D8-02DB, U+02DD-02FF, U+0300-036F, U+1EA0-1EF9, U+2100-214F, U+219A-21FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Variable.cyrillic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Italic-Variable.latin.woff2') format('woff2');
   font-weight: 300 700;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Inter';
-  src: url('../assets/fonts/Inter-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Inter';
-  src: url('../assets/fonts/Inter-Italic-Variable.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Italic-Variable.latin-ext.woff2') format('woff2');
+  font-weight: 300 700;
   font-style: italic;
   font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CD, U+02CE-02D7, U+02D8-02DB, U+02DD-02FF, U+0300-036F, U+1EA0-1EF9, U+2100-214F, U+219A-21FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../assets/fonts/CormorantGaramond-Italic-Variable.cyrillic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Variable.latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Variable.latin-ext.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CD, U+02CE-02D7, U+02D8-02DB, U+02DD-02FF, U+0300-036F, U+1EA0-1EF9, U+2100-214F, U+219A-21FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Variable.cyrillic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Italic-Variable.latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Italic-Variable.latin-ext.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CD, U+02CE-02D7, U+02D8-02DB, U+02DD-02FF, U+0300-036F, U+1EA0-1EF9, U+2100-214F, U+219A-21FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('../assets/fonts/Inter-Italic-Variable.cyrillic.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 @font-face {
   font-family: 'Tenor Sans';
-  src: url('../assets/fonts/TenorSans-Regular.woff2') format('woff2');
+  src: url('../assets/fonts/TenorSans-Regular.latin.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2190-2199, U+2212, U+2215, U+2605, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Tenor Sans';
+  src: url('../assets/fonts/TenorSans-Regular.latin-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CD, U+02CE-02D7, U+02D8-02DB, U+02DD-02FF, U+0300-036F, U+1EA0-1EF9, U+2100-214F, U+219A-21FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Tenor Sans';
+  src: url('../assets/fonts/TenorSans-Regular.cyrillic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Metric-matched fallbacks: system fonts scaled to the web fonts' width and
+   line metrics, so text doesn't reflow (layout shift) when the fonts swap in. */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Georgia');
+  size-adjust: 88.94%;
+  ascent-override: 103.89%;
+  descent-override: 32.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 107.31%;
+  ascent-override: 90.27%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tenor Fallback';
+  src: local('Arial'), local('Roboto');
+  size-adjust: 109.94%;
+  ascent-override: 83.68%;
+  descent-override: 22.74%;
+  line-gap-override: 0%;
 }
 
 /* ---------- Reset & base ---------- */

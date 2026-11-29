@@ -9,17 +9,17 @@ import { reveal } from '../../hooks/useScrollReveal';
 export function VisitSection() {
   const { t } = useLang();
   return (
-    <Section id="visit" pad="xl" className={styles.visit}>
+    <Section id="visit" pad="xl" className={styles.visit} ariaLabelledby="visit-title">
       <div className={styles.head} {...reveal()}>
         <div>
-          <Eyebrow>
+          <Eyebrow as="h2" id="visit-title">
             <T en="VISIT US" ru="ЖДЁМ ВАС" />
           </Eyebrow>
           <a href={site.phoneHref} className={styles.phone}>
             {site.phoneDisplay}
           </a>
         </div>
-        <div className={styles.info}>
+        <address className={styles.info}>
           <div className={styles.infoItem}>
             <Label>
               <T en="ADDRESS" ru="АДРЕС" />
@@ -39,7 +39,7 @@ export function VisitSection() {
               </a>
             ))}
           </div>
-        </div>
+        </address>
       </div>
 
       <VisitMap />

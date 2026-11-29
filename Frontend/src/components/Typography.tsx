@@ -5,12 +5,21 @@ import styles from './Typography.module.css';
 
 type EyebrowTone = 'teal' | 'onDark' | 'hero';
 
-export function Eyebrow({ tone = 'teal', className, children }: { tone?: EyebrowTone; className?: string; children: ReactNode }) {
+interface EyebrowProps {
+  tone?: EyebrowTone;
+  /** Render as a heading when the eyebrow is the only title a section has. */
+  as?: 'div' | 'h2';
+  id?: string;
+  className?: string;
+  children: ReactNode;
+}
+
+export function Eyebrow({ tone = 'teal', as: Tag = 'div', id, className, children }: EyebrowProps) {
   return (
-    <div className={[styles.eyebrow, styles[`eyebrow_${tone}`], className].filter(Boolean).join(' ')}>
+    <Tag id={id} className={[styles.eyebrow, styles[`eyebrow_${tone}`], className].filter(Boolean).join(' ')}>
       <span aria-hidden="true" className={styles.dot} />
       <span>{children}</span>
-    </div>
+    </Tag>
   );
 }
 

@@ -54,6 +54,7 @@ export function CanoeSection() {
       <div className={styles.gallery} {...reveal(120)}>
         <Photo
           src={img.canoeFish}
+          sizes="(max-width: 760px) 86vw, (max-width: 1100px) 50vw, 400px"
           alt="Fresh parrotfish, snapper and reef fish on ice in the seafood canoe"
           variant="dark"
           className={styles.main}
@@ -61,6 +62,7 @@ export function CanoeSection() {
         <div className={styles.stack}>
           <Photo
             src={img.lobstersHeld}
+            sizes="(max-width: 760px) 45vw, (max-width: 1100px) 33vw, 260px"
             alt="Fresh rock lobsters held up outside Seasalt Bistro"
             position="50% 30%"
             variant="dark"
@@ -68,6 +70,7 @@ export function CanoeSection() {
           />
           <Photo
             src={img.canoeNight}
+            sizes="(max-width: 760px) 45vw, (max-width: 1100px) 33vw, 260px"
             alt="The seafood canoe lit up in the open-air dining room at night"
             variant="dark"
             className={styles.lower}

@@ -17,6 +17,10 @@
   box-shadow: var(--shadow-panel);
 }
 
+.picture {
+  display: contents;
+}
+
 .image {
   position: absolute;
   inset: 0;

@@ -1,4 +1,5 @@
 import type { Bilingual } from '../i18n/context';
+import { publishedFaq } from './faq';
 import { menuCategories } from './menu';
 import { site } from './site';
 
@@ -61,6 +62,17 @@ export const indexablePages: PageMeta[] = [pages.home, pages.menu, pages.reserva
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
 
+/** "LKR 600–12,000" — cheapest to dearest fixed price on the menu (day-price items excluded). */
+function menuPriceRange(): string {
+  const prices = menuCategories
+    .flatMap((c) => c.items)
+    .filter((i) => i.price !== 'DAY')
+    .map((i) => Number(i.price.replace(/,/g, '')))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  const fmt = (n: number) => n.toLocaleString('en-US');
+  return `LKR ${fmt(Math.min(...prices))}–${fmt(Math.max(...prices))}`;
+}
+
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 /** schema.org Restaurant, built from the same data the pages show. */
@@ -88,10 +100,24 @@ export function restaurantJsonLd(): Record<string, unknown> {
       { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: '08:00', closes: '22:00' },
     ],
     servesCuisine: ['Seafood', 'Sri Lankan', 'Breakfast'],
+    priceRange: menuPriceRange(),
     currenciesAccepted: 'LKR',
     menu: absoluteUrl('/menu'),
     acceptsReservations: absoluteUrl('/reservations'),
     sameAs: [site.social.instagram, site.social.facebook],
+  };
+}
+
+/** schema.org FAQPage — mirrors the questions shown on the home page. */
+export function faqJsonLd(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: publishedFaq.map((f) => ({
+      '@type': 'Question',
+      name: f.question.en,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer.en },
+    })),
   };
 }
 
@@ -153,6 +179,9 @@ export function headTags(page: PageMeta): string {
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${jsonForScript(restaurantJsonLd())}</script>`,
   ];
+  if (page.path === pages.home.path && publishedFaq.length > 0) {
+    tags.push(`<script type="application/ld+json">${jsonForScript(faqJsonLd())}</script>`);
+  }
   if (page.path === pages.menu.path) {
     tags.push(`<script type="application/ld+json">${jsonForScript(menuJsonLd())}</script>`);
   }

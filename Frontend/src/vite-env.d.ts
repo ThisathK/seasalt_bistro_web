@@ -8,3 +8,9 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+/* vite-imagetools: a single resized image (e.g. "photo.webp?w=1200&h=1200&quality=78&fit=cover") */
+declare module '*&fit=cover' {
+  const src: string;
+  export default src;
+}

@@ -1,5 +1,6 @@
 import { Button, Card, DeliveryButtons, Eyebrow, Icon, Photo, PriceRow, Section, SectionTitle } from '../../components';
 import type { IconName } from '../../components/Icon';
+import { LazyVideo } from '../../components/LazyVideo';
 import { breakfast, coffee, type SimplePrice } from '../../data/home';
 import { img, video } from '../../data/images';
 import { useLang } from '../../i18n/context';
@@ -27,7 +28,7 @@ function MorningCard({ tone, icon, title, image, imageAlt, items }: MenuCardProp
   const { t } = useLang();
   return (
     <Card tone={tone} pad="lg" className={styles.card}>
-      <Photo src={image} alt={imageAlt} position="50% 55%" variant="soft" className={styles.cardImg} />
+      <Photo src={image} sizes="(max-width: 760px) 80vw, (max-width: 1100px) 34vw, 280px" alt={imageAlt} position="50% 55%" variant="soft" className={styles.cardImg} />
       <div className={styles.cardHead}>
         <span aria-hidden="true" className={[styles.cardIcon, styles[`cardIcon_${tone}`]].join(' ')}>
           <Icon name={icon} size={24} />
@@ -56,17 +57,7 @@ export function MorningsSection() {
       innerClassName={styles.layout}
       background={
         <>
-          <video
-            className={styles.video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-            poster={img.oceanPoster}
-            src={video.oceanLoop}
-            preload="metadata"
-          />
+          <LazyVideo className={styles.video} poster={img.oceanPoster} src={video.oceanLoop} />
           <div aria-hidden="true" className={styles.videoFade} />
         </>
       }

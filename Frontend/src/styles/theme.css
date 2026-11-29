@@ -64,9 +64,9 @@
   --color-pickme-ink: #1a1a1a;
 
   /* ---------- Typography: families ---------- */
-  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-label: 'Tenor Sans', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-label: 'Tenor Sans', 'Tenor Fallback', 'Inter', system-ui, sans-serif;
 
   /* ---------- Typography: sizes (fluid between mobile and 1440px) ---------- */
   --fs-hero: clamp(54px, 6.7vw, 96px);        /* landing h1 */

@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { imagetools } from 'vite-imagetools'
 
 /**
  * `vite preview` only: serve prerendered pages like a static host does
@@ -28,5 +29,5 @@ function prerenderedRoutes(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), prerenderedRoutes()],
+  plugins: [react(), imagetools(), prerenderedRoutes()],
 })

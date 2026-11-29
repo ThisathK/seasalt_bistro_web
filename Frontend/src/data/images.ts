@@ -3,7 +3,7 @@
    the export were sourced from UI/Images. */
 
 import avocadoToast from '../assets/images/avocado-toast.webp';
-import bar from '../assets/images/bar.webp';
+import bar from '../assets/images/bar-and-dining-room.webp';
 import brownie from '../assets/images/brownie.webp';
 import burger from '../assets/images/burger.webp';
 import canoeFish from '../assets/images/canoe-fish.webp';
@@ -11,7 +11,7 @@ import canoeNight from '../assets/images/canoe-night.webp';
 import carbonara from '../assets/images/carbonara.webp';
 import chickenSoup from '../assets/images/chicken-soup.webp';
 import coachBus from '../assets/images/coach-bus.webp';
-import cooler from '../assets/images/cooler.webp';
+import cooler from '../assets/images/fresh-fruit-cooler.webp';
 import coupleDining from '../assets/images/couple-dining.webp';
 import crabCurry from '../assets/images/crab-curry.webp';
 import crabPrawnPlatter from '../assets/images/crab-prawn-platter.webp';
@@ -27,10 +27,10 @@ import lobsterSalad from '../assets/images/lobster-salad.webp';
 import lobsterTails from '../assets/images/lobster-tails.webp';
 import lobsterThermidor from '../assets/images/lobster-thermidor.webp';
 import lobstersHeld from '../assets/images/lobsters-held.webp';
-import logo from '../assets/images/logo.webp';
+import logo from '../assets/images/seasalt-bistro-logo.webp';
 import mahiMahi from '../assets/images/mahi-mahi.webp';
 import margheritaPizza from '../assets/images/margherita-pizza.webp';
-import oceanPoster from '../assets/images/ocean-poster.webp';
+import oceanPoster from '../assets/images/ocean-waves-poster.webp';
 import parfait from '../assets/images/parfait.webp';
 import prawnCocktail from '../assets/images/prawn-cocktail.webp';
 import prawnTacos from '../assets/images/prawn-tacos.webp';
@@ -38,10 +38,18 @@ import prawnTacos from '../assets/images/prawn-tacos.webp';
 import reservationsHero from '../assets/images/reservations-hero.webp';
 import seafoodKottu from '../assets/images/seafood-kottu.webp';
 import seafoodSalad from '../assets/images/seafood-salad.webp';
-import storyBg from '../assets/images/story-bg.webp';
+import storyBg from '../assets/images/aerial-beach-waves.webp';
 import teriyakiBowl from '../assets/images/teriyaki-bowl.webp';
 import tunaBowl from '../assets/images/tuna-bowl.webp';
 import oceanLoop from '../assets/video/ocean-loop.mp4';
+
+// Square centre crops of the hero photos for phones (see `heroMobile` below).
+import heroDiningRoomSquare from '../assets/images/hero-dining-room.webp?w=900&h=900&quality=66&effort=6&format=webp&fit=cover';
+import glazedLobsterSquare from '../assets/images/glazed-lobster.webp?w=844&h=844&quality=70&effort=6&format=webp&fit=cover';
+import reservationsHeroSquare from '../assets/images/reservations-hero.webp?w=960&h=960&quality=74&effort=6&format=webp&fit=cover';
+// Logo at 2× its 72px slot; the 192px original serves 3× screens.
+import logo144 from '../assets/images/seasalt-bistro-logo.webp?w=144&h=144&quality=80&effort=6&format=webp&fit=cover';
+import canoeNightSquare from '../assets/images/canoe-night.webp?w=900&h=900&quality=68&effort=6&format=webp&fit=cover';
 
 export const img = {
   avocadoToast,
@@ -85,3 +93,58 @@ export const img = {
 };
 
 export const video = { oceanLoop };
+
+/* ---------- Responsive variants (generated at build time by vite-imagetools) ---------- */
+
+/** Smaller re-encodes of every photo, never larger than the original. */
+const smallerVariants = import.meta.glob<string>('../assets/images/*.webp', {
+  query: { w: '320;480;640;960;1280', withoutEnlargement: '', quality: '72', effort: '6', format: 'webp', as: 'srcset' },
+  import: 'default',
+  eager: true,
+});
+const originalUrls = import.meta.glob<string>('../assets/images/*.webp', { import: 'default', eager: true });
+const originalSizes = import.meta.glob<{ width: number; height: number }>('../assets/images/*.webp', {
+  query: { as: 'meta:width;height' },
+  import: 'default',
+  eager: true,
+});
+
+/** original URL → `srcset` (smaller variants + the untouched original as the largest). */
+const srcSets = new Map<string, string>();
+/** original URL → intrinsic size, so <img> can reserve its space. */
+const sizesByUrl = new Map<string, { width: number; height: number }>();
+
+for (const [file, url] of Object.entries(originalUrls)) {
+  const { width, height } = originalSizes[file];
+  sizesByUrl.set(url, { width, height });
+  const smaller = smallerVariants[file]
+    .split(', ')
+    .filter((entry) => Number(entry.split(' ')[1].replace('w', '')) < width);
+  srcSets.set(url, [...smaller, `${url} ${width}w`].join(', '));
+}
+
+/** `srcset` for a photo from `img`, or undefined for anything else. */
+export function srcSetFor(src: string): string | undefined {
+  return srcSets.get(src);
+}
+
+/** Intrinsic width/height of a photo from `img`. */
+export function sizeOf(src: string): { width: number; height: number } | undefined {
+  return sizesByUrl.get(src);
+}
+
+/** `src`, `srcSet` and `sizes` for an <img>; `sizes` describes its rendered width. */
+export function responsive(src: string, sizes: string) {
+  return { src, srcSet: srcSetFor(src), sizes };
+}
+
+/** Logo `srcset` for its 64–72px slot. */
+export const logoSrcSet = `${logo144} 144w, ${logo} 192w`;
+
+/** Phone-sized square crops of the hero photos, used below 520px wide. */
+export const heroMobile = new Map<string, string>([
+  [heroDiningRoom, heroDiningRoomSquare],
+  [glazedLobster, glazedLobsterSquare],
+  [reservationsHero, reservationsHeroSquare],
+  [canoeNight, canoeNightSquare],
+]);

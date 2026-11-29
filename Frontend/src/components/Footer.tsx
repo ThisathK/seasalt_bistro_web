@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { footerNav, socialLinks } from '../data/site';
+import { footerNav, site, socialLinks } from '../data/site';
 import { BrandIcon } from './BrandIcon';
 import { useLang } from '../i18n/context';
 import { T } from '../i18n/T';
@@ -18,6 +18,13 @@ export function Footer() {
             <div className={styles.tagline}>
               <T en="Seafood steps from Unawatuna beach, Sri Lanka" ru="Морепродукты в шаге от пляжа Унаватуны, Шри-Ланка" />
             </div>
+            <address className={styles.contact}>
+              <span>{t(site.address)}</span>
+              <span>{t(site.hours)}</span>
+              <a href={site.phoneHref} className={styles.link}>
+                {site.phoneDisplay}
+              </a>
+            </address>
           </div>
           <nav aria-label="Footer" className={styles.nav}>
             {footerNav.map((item) => (

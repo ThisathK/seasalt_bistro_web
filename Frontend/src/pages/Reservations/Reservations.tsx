@@ -246,7 +246,7 @@ function TableBooking() {
             ))}
           </ol>
         </Card>
-        <Photo src={img.coupleDining} alt="A couple dining under the lanterns" position="50% 40%" className={styles.asidePhoto} />
+        <Photo src={img.coupleDining} sizes="(max-width: 1100px) 90vw, 530px" alt="A couple dining under the lanterns" position="50% 40%" className={styles.asidePhoto} />
       </aside>
     </Section>
   );
@@ -287,8 +287,8 @@ function GroupBooking() {
           </ul>
         </div>
         <div className={styles.groupPhotos} {...reveal(120)}>
-          <Photo src={img.coachBus} alt="A large white coach bus" className={styles.busPhoto} />
-          <Photo src={img.guestsThumbsUp} alt="A group of guests giving a thumbs up at dinner" className={styles.groupPhoto} />
+          <Photo src={img.coachBus} sizes="(max-width: 1100px) 57vw, 440px" alt="A large white coach bus" className={styles.busPhoto} />
+          <Photo src={img.guestsThumbsUp} sizes="(max-width: 1100px) 28vw, 220px" alt="A group of guests giving a thumbs up at dinner" className={styles.groupPhoto} />
         </div>
       </div>
 

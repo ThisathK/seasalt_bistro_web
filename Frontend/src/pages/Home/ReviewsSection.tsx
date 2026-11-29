@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Badge, Card, Eyebrow, Icon, Photo, Section, SectionTitle } from '../../components';
 import { guestReviews, type GuestReview } from '../../data/home';
-import { img } from '../../data/images';
+import { img, responsive } from '../../data/images';
 import { useLang } from '../../i18n/context';
 import { T } from '../../i18n/T';
 import styles from './ReviewsSection.module.css';
@@ -107,7 +107,7 @@ export function ReviewsSection() {
       <div ref={trackRef} className={styles.track} {...reveal(80)}>
         {/* Column 1 — photo with caption */}
         <figure className={styles.feature}>
-          <img src={img.guestsThumbsUp} alt="A group of guests giving a thumbs up at dinner" loading="lazy" className={styles.featureImg} />
+          <img {...responsive(img.guestsThumbsUp, '(max-width: 760px) 80vw, (max-width: 1100px) 42vw, 420px')} alt="A group of guests giving a thumbs up at dinner" loading="lazy" className={styles.featureImg} />
           <div aria-hidden="true" className={styles.featureFade} />
           <figcaption className={styles.featureCaption}>
             <Badge tone="teal">
@@ -122,12 +122,12 @@ export function ReviewsSection() {
         {/* Column 2 — apricot quote + photo */}
         <div className={styles.column}>
           <ReviewQuote review={guestReviews[0]} tone="apricot" />
-          <Photo src={img.guestCocktail} alt="A guest smiling over a seafood cocktail by lantern light" className={styles.photoMid} />
+          <Photo src={img.guestCocktail} sizes="(max-width: 760px) 80vw, (max-width: 1100px) 42vw, 420px" alt="A guest smiling over a seafood cocktail by lantern light" className={styles.photoMid} />
         </div>
 
         {/* Column 3 — photo + dark quote */}
         <div className={styles.column}>
-          <Photo src={img.coupleDining} alt="A couple dining under the lanterns" position="50% 40%" className={styles.photoTop} />
+          <Photo src={img.coupleDining} sizes="(max-width: 760px) 80vw, (max-width: 1100px) 42vw, 420px" alt="A couple dining under the lanterns" position="50% 40%" className={styles.photoTop} />
           <ReviewQuote review={guestReviews[1]} tone="dark" />
         </div>
       </div>

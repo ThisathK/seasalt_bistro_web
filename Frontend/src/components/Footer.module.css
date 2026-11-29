@@ -43,6 +43,16 @@
   font-size: var(--fs-small);
 }
 
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+}
+
 .nav {
   display: flex;
   flex-wrap: wrap;

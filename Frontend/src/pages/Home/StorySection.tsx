@@ -1,5 +1,5 @@
 import { Eyebrow, Photo, Section, SectionTitle, WaveDivider } from '../../components';
-import { img } from '../../data/images';
+import { img, responsive } from '../../data/images';
 import { T } from '../../i18n/T';
 import styles from './StorySection.module.css';
 import { reveal } from '../../hooks/useScrollReveal';
@@ -18,7 +18,7 @@ export function StorySection() {
       className={styles.story}
       background={
         <>
-          <img src={img.storyBg} alt="" aria-hidden="true" loading="lazy" className={styles.bg} />
+          <img {...responsive(img.storyBg, '100vw')} alt="" aria-hidden="true" loading="lazy" className={styles.bg} />
           <div aria-hidden="true" className={styles.bgFade} />
         </>
       }
@@ -52,8 +52,8 @@ export function StorySection() {
           </div>
         </div>
         <div className={styles.photos} {...reveal(120)}>
-          <Photo src={img.bar} alt="The bar at Seasalt Bistro" variant="card" className={styles.photo} />
-          <Photo src={img.crabCurry} alt="A crab plate served at the table" variant="card" className={styles.photo} />
+          <Photo src={img.bar} sizes="(max-width: 1100px) 45vw, 300px" alt="The bar at Seasalt Bistro" variant="card" className={styles.photo} />
+          <Photo src={img.crabCurry} sizes="(max-width: 760px) 86vw, (max-width: 1100px) 42vw, 320px" alt="A crab plate served at the table" variant="card" className={styles.photo} />
         </div>
       </div>
     </Section>

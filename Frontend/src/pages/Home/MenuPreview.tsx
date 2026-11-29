@@ -1,3 +1,4 @@
+import { responsive } from '../../data/images';
 import { useState } from 'react';
 import { Badge, Button, DeliveryButtons, Eyebrow, Section, SectionTitle, WaveDivider } from '../../components';
 import { dishTabs, dishes, type Dish, type DishCategory } from '../../data/home';
@@ -19,7 +20,7 @@ function DishCard({ dish }: { dish: Dish }) {
       <div aria-hidden="true" className={styles.rule} />
       <div className={styles.dishMedia}>
         <img
-          src={dish.image}
+          {...responsive(dish.image, '(max-width: 760px) 86vw, (max-width: 1100px) 42vw, 320px')}
           alt={dish.name.en}
           loading="lazy"
           className={styles.dishImg}

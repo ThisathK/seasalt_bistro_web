@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Badge, Button, PageHero } from '../../components';
-import { img } from '../../data/images';
+import { img, responsive } from '../../data/images';
 import { T } from '../../i18n/T';
 import styles from './HomeHero.module.css';
 
@@ -36,7 +36,7 @@ export function HomeHero() {
       aside={
         <Link to="/#menu" className={styles.card}>
           <span className={styles.media}>
-            <img src={img.lobsterThermidor} alt="Lobster thermidor" className={styles.image} />
+            <img {...responsive(img.lobsterThermidor, '(max-width: 760px) 86vw, 310px')} alt="Lobster thermidor" loading="lazy" className={styles.image} />
             <Badge tone="apricot" className={styles.badge}>
               <T en="SIGNATURE" ru="ФИРМЕННОЕ" />
             </Badge>

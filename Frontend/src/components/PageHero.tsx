@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Eyebrow, SectionTitle } from './Typography';
+import { heroMobile, responsive } from '../data/images';
 import styles from './PageHero.module.css';
 
 interface PageHeroProps {
@@ -34,7 +35,16 @@ export function PageHero({
 }: PageHeroProps) {
   return (
     <section id="top" className={[styles.hero, styles[variant]].join(' ')}>
-      <img src={image} alt={imageAlt} className={styles.image} style={{ objectPosition: imagePosition }} fetchPriority="high" />
+      <picture className={styles.picture}>
+        {heroMobile.has(image) && <source media="(max-width: 520px)" srcSet={heroMobile.get(image)} />}
+        <img
+          {...responsive(image, '(max-width: 1100px) 150vw, 100vw')}
+          alt={imageAlt}
+          className={styles.image}
+          style={{ objectPosition: imagePosition }}
+          fetchPriority="high"
+        />
+      </picture>
       {variant === 'landing' ? (
         <div aria-hidden="true" className={styles.fadeBottom} />
       ) : (

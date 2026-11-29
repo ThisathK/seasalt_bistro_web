@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Badge, Button, Card, Container, DeliveryButtons, Icon, PageHero, PriceRow } from '../../components';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { pages } from '../../data/seo';
-import { img } from '../../data/images';
+import { img, responsive } from '../../data/images';
 import { menuCategories, type MenuCategory } from '../../data/menu';
 import { useLang } from '../../i18n/context';
 import { T } from '../../i18n/T';
@@ -15,7 +15,7 @@ function CategoryCard({ category }: { category: MenuCategory }) {
     <Card as="article" id={category.id} tone="cream" pad="lg" className={styles.category} {...reveal()}>
       {category.image ? (
         <img
-          src={category.image.src}
+          {...responsive(category.image.src, '(max-width: 760px) 80vw, (max-width: 1100px) 82vw, 580px')}
           alt={category.image.alt}
           loading="lazy"
           className={styles.categoryImg}
@@ -113,7 +113,7 @@ export default function Menu() {
       {/* ---------- Highlights ---------- */}
       <Container className={styles.highlights}>
         <Link to="/#canoe" className={styles.canoe} {...reveal()}>
-          <img src={img.canoeFish} alt="Fresh fish on ice in the seafood canoe" loading="lazy" className={styles.canoeImg} />
+          <img {...responsive(img.canoeFish, '(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 660px')} alt="Fresh fish on ice in the seafood canoe" loading="lazy" className={styles.canoeImg} />
           <div aria-hidden="true" className={styles.canoeFade} />
           <div className={styles.highlightBody}>
             <Badge tone="orange">
@@ -132,7 +132,7 @@ export default function Menu() {
         </Link>
 
         <div className={styles.sizzler} {...reveal(120)}>
-          <img src={img.crabPrawnPlatter} alt="" aria-hidden="true" loading="lazy" className={styles.sizzlerImg} />
+          <img {...responsive(img.crabPrawnPlatter, '(max-width: 760px) 92vw, (max-width: 1100px) 18vw, 270px')} alt="" aria-hidden="true" loading="lazy" className={styles.sizzlerImg} />
           <div className={[styles.highlightBody, styles.sizzlerBody].join(' ')}>
             <Badge tone="dark">SEA SALT SPECIAL</Badge>
             <span className={styles.highlightTitle}>

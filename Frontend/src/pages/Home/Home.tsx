@@ -2,6 +2,7 @@ import { usePageMeta } from '../../hooks/usePageMeta';
 import { pages } from '../../data/seo';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { CanoeSection } from './CanoeSection';
+import { FaqSection } from './FaqSection';
 import { GallerySection } from './GallerySection';
 import { HomeHero } from './HomeHero';
 import { MenuPreview } from './MenuPreview';
@@ -26,6 +27,7 @@ export default function Home() {
       <MorningsSection />
       <GallerySection />
       <ReviewsSection />
+      <FaqSection />
       <VisitSection />
     </div>
   );

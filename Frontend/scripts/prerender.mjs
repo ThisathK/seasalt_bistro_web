@@ -1,4 +1,5 @@
 // Prerender every route to static HTML after `vite build`.
+// (Also inlines the CSS — see inlineStylesheets.)
 //
 // 1. `vite build` produced the browser bundle and dist/index.html (the template).
 // 2. `vite build --ssr src/entry-server.tsx --outDir dist-server` produced a
@@ -18,7 +19,19 @@ const { render, headTags, indexablePages, pages, SITE_URL, absoluteUrl } = await
   pathToFileURL(path.join(serverDir, 'entry-server.js')).href
 );
 
-const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+/* The stylesheet is small (~12 KB gzipped), so it's inlined: one round trip
+   less before the first paint on mobile. Font URLs inside it are absolute. */
+async function inlineStylesheets(html) {
+  const links = [...html.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g)];
+  for (const [tag, href] of links) {
+    const css = await fs.readFile(path.join(dist, href), 'utf8');
+    if (css.includes('</style')) throw new Error(`${href} cannot be inlined`);
+    html = html.replace(tag, () => `<style>${css}</style>`);
+  }
+  return html;
+}
+
+const template = await inlineStylesheets(await fs.readFile(path.join(dist, 'index.html'), 'utf8'));
 
 /** Swap the template's placeholder title/description for the page's tags and fill #root. */
 function buildPage(page, url) {

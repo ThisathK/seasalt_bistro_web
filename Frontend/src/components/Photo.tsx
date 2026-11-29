@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { srcSetFor } from '../data/images';
 import styles from './Photo.module.css';
 
 interface PhotoProps {
@@ -11,13 +12,17 @@ interface PhotoProps {
   className?: string;
   style?: CSSProperties;
   loading?: 'lazy' | 'eager';
+  /** Rendered width for picking a srcset size (CSS `sizes` syntax). */
+  sizes?: string;
 }
 
 /** Rounded, cover-cropped photo. Height comes from the caller's className. */
-export function Photo({ src, alt, position, variant = 'card', className, style, loading = 'lazy' }: PhotoProps) {
+export function Photo({ src, alt, position, variant = 'card', className, style, loading = 'lazy', sizes = '(max-width: 760px) 92vw, 45vw' }: PhotoProps) {
   return (
     <img
       src={src}
+      srcSet={srcSetFor(src)}
+      sizes={sizes}
       alt={alt}
       loading={loading}
       decoding="async"

@@ -1,4 +1,4 @@
-import { img } from '../../data/images';
+import { img, responsive } from '../../data/images';
 import { T } from '../../i18n/T';
 import styles from './PillarsBand.module.css';
 import { reveal } from '../../hooks/useScrollReveal';
@@ -14,7 +14,7 @@ export function PillarsBand() {
   return (
     <section className={styles.section} aria-label="What we're about">
       <div className={styles.band}>
-        <img src={img.glazedLobster} alt="" aria-hidden="true" loading="lazy" className={styles.bg} />
+        <img {...responsive(img.glazedLobster, '100vw')} alt="" aria-hidden="true" loading="lazy" className={styles.bg} />
         <div className={styles.grid}>
           {pillars.map((p, i) => (
             <div key={p.title.en} className={styles.pillar} {...reveal(i * 120)}>
