@@ -56,7 +56,7 @@ for (const page of indexablePages) {
   console.log(`prerendered ${page.path.padEnd(14)} → ${path.relative(root, file)}`);
 }
 
-// 404 page — most static hosts (Netlify, Vercel, Cloudflare Pages, GitHub Pages) serve dist/404.html.
+// 404 page — Cloudflare serves dist/404.html for unknown URLs (wrangler.jsonc: not_found_handling).
 await fs.writeFile(path.join(dist, '404.html'), buildPage(pages.notFound, '/404'));
 console.log(`prerendered 404            → dist/404.html`);
 

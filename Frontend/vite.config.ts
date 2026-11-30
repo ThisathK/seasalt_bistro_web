@@ -28,20 +28,28 @@ function prerenderedRoutes(): Plugin {
 }
 
 /**
- * The production security headers from vercel.json, so `vite preview` behaves
- * like the live site (e.g. a CSP violation shows up locally). HSTS and the
- * HTTPS upgrade are left out because preview runs on plain http://localhost.
+ * The production security headers from public/_headers (the "/*" block), so
+ * `vite preview` behaves like the live site (e.g. a CSP violation shows up
+ * locally). HSTS and the HTTPS upgrade are left out because preview runs on
+ * plain http://localhost.
  */
 function productionHeaders(): Record<string, string> {
-  const config = JSON.parse(readFileSync(path.resolve(import.meta.dirname, 'vercel.json'), 'utf8')) as {
-    headers: { source: string; headers: { key: string; value: string }[] }[]
+  const lines = readFileSync(path.resolve(import.meta.dirname, 'public/_headers'), 'utf8').split('\n')
+  const headers: Record<string, string> = {}
+  let inAll = false
+  for (const line of lines) {
+    if (!line.trim() || line.trimStart().startsWith('#')) continue
+    if (!/^\s/.test(line)) {
+      inAll = line.trim() === '/*'
+      continue
+    }
+    if (!inAll) continue
+    const i = line.indexOf(':')
+    const key = line.slice(0, i).trim()
+    if (key === 'Strict-Transport-Security') continue
+    headers[key] = line.slice(i + 1).trim().replace(/;\s*upgrade-insecure-requests/, '')
   }
-  const all = config.headers.find((h) => h.source === '/(.*)')?.headers ?? []
-  return Object.fromEntries(
-    all
-      .filter((h) => h.key !== 'Strict-Transport-Security')
-      .map((h) => [h.key, h.value.replace(/;\s*upgrade-insecure-requests/, '')]),
-  )
+  return headers
 }
 
 // https://vite.dev/config/
