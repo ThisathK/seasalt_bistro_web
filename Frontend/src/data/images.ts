@@ -14,7 +14,7 @@ import coachBus from '../assets/images/coach-bus.webp';
 import cooler from '../assets/images/fresh-fruit-cooler.webp';
 import coupleDining from '../assets/images/couple-dining.webp';
 import crabCurry from '../assets/images/crab-curry.webp';
-import crabPrawnPlatter from '../assets/images/crab-prawn-platter.webp';
+import seafoodPlatter from '../assets/images/seafood-platter.webp';
 import dessertLanterns from '../assets/images/dessert-lanterns.webp';
 import devilDance from '../assets/images/devil-dance-performance.webp';
 import eggsBenedict from '../assets/images/eggs-benedict.webp';
@@ -65,7 +65,7 @@ export const img = {
   cooler,
   coupleDining,
   crabCurry,
-  crabPrawnPlatter,
+  seafoodPlatter,
   dessertLanterns,
   devilDance,
   eggsBenedict,

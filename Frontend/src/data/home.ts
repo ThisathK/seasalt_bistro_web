@@ -39,7 +39,7 @@ export const dishes: Dish[] = [
     name: { en: 'Seafood Sizzler for Two', ru: 'Сизлер с морепродуктами на двоих' },
     description: { en: 'Fish, crab, prawns, calamari, jumbo prawns, sides', ru: 'Рыба, краб, креветки, кальмар, гарниры' },
     price: lkr('13,000'),
-    image: img.crabPrawnPlatter,
+    image: img.seafoodPlatter,
     badge: { label: { en: 'SEA SALT SPECIAL', ru: 'SEA SALT SPECIAL' }, tone: 'teal' },
   },
   {

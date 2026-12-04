@@ -20,7 +20,7 @@ export function GallerySection() {
         <Photo src={img.grilledFishCandlelit} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 330px" alt="Grilled fish served at a candlelit table under string lights" variant="gallery" className={styles.tall} />
         <div className={styles.stack}>
           <Photo src={img.cooler} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 44vw, 330px" alt="A fresh fruit cooler with a lime twist" variant="gallery" className={styles.short} />
-          <Photo src={img.crabPrawnPlatter} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 44vw, 330px" alt="Crab and prawn platter" variant="gallery" className={styles.short} />
+          <Photo src={img.seafoodPlatter} sizes="(max-width: 760px) 45vw, (max-width: 1100px) 44vw, 330px" alt="A seafood platter of grilled prawns, jumbo prawns and calamari with lemon" variant="gallery" className={styles.short} />
         </div>
         <Photo src={img.seafoodSalad} sizes="(max-width: 760px) 92vw, (max-width: 1100px) 44vw, 330px" alt="Seafood salad on a timber table" variant="gallery" className={styles.tall} />
         <div className={styles.stack}>

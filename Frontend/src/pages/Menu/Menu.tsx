@@ -132,7 +132,7 @@ export default function Menu() {
         </Link>
 
         <div className={styles.sizzler} {...reveal(120)}>
-          <img {...responsive(img.crabPrawnPlatter, '(max-width: 760px) 92vw, (max-width: 1100px) 18vw, 270px')} alt="" aria-hidden="true" loading="lazy" className={styles.sizzlerImg} />
+          <img {...responsive(img.seafoodPlatter, '(max-width: 760px) 92vw, (max-width: 1100px) 18vw, 270px')} alt="" aria-hidden="true" loading="lazy" className={styles.sizzlerImg} />
           <div className={[styles.highlightBody, styles.sizzlerBody].join(' ')}>
             <Badge tone="dark">SEA SALT SPECIAL</Badge>
             <span className={styles.highlightTitle}>
