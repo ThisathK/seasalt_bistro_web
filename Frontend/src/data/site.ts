@@ -75,6 +75,10 @@ export const DAY_PRICE: Bilingual = { en: 'Day price', ru: 'Цена дня' };
 const coords = `${site.location.lat},${site.location.lng}`;
 
 /** Google Maps turn-by-turn directions to the restaurant. */
+/** Seasalt Bistro on Google Maps, opened on the Reviews tab (where "Write a review" is). */
+export const googleReviewsUrl =
+  'https://www.google.com/maps/place/Seasalt+Bistro/@6.0079803,80.2525292,17z/data=!4m8!3m7!1s0x3ae173002a8bd9c5:0xaf74eaba2ec38a30!8m2!3d6.0079803!4d80.2525292!9m1!1b1!16s%2Fg%2F11wj6w661k';
+
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coords}`;
 
 /** Google Maps Embed API (view mode) URL, or null when no API key is configured. */

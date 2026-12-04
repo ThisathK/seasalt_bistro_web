@@ -1,4 +1,5 @@
 import facebook from '../assets/icons/facebook.webp';
+import google from '../assets/icons/google.svg';
 import instagram from '../assets/icons/instagram.svg';
 import pickme from '../assets/icons/pickme.webp';
 import whatsapp from '../assets/icons/whatsapp.webp';
@@ -6,7 +7,7 @@ import whatsapp from '../assets/icons/whatsapp.webp';
 /* Full-colour brand marks from UI/Icons. Decorative — the surrounding
    link or button carries the accessible name. */
 
-const SOURCES = { facebook, instagram, pickme, whatsapp } as const;
+const SOURCES = { facebook, google, instagram, pickme, whatsapp } as const;
 
 export type BrandName = keyof typeof SOURCES;
 

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Badge, Card, Eyebrow, Icon, Photo, Section, SectionTitle } from '../../components';
+import { Badge, Button, Card, Eyebrow, Icon, Photo, Section, SectionTitle } from '../../components';
 import { guestReviews, type GuestReview } from '../../data/home';
 import { img, responsive } from '../../data/images';
+import { googleReviewsUrl } from '../../data/site';
 import { useLang } from '../../i18n/context';
 import { T } from '../../i18n/T';
 import styles from './ReviewsSection.module.css';
@@ -130,6 +131,19 @@ export function ReviewsSection() {
           <Photo src={img.coupleDining} sizes="(max-width: 760px) 80vw, (max-width: 1100px) 42vw, 420px" alt="A couple dining under the lanterns" position="50% 40%" className={styles.photoTop} />
           <ReviewQuote review={guestReviews[1]} tone="dark" />
         </div>
+      </div>
+
+      {/* Leave a review — opens Seasalt Bistro's Google Maps reviews in a new tab */}
+      <div className={styles.reviewCta} {...reveal()}>
+        <p className={styles.reviewCtaText}>
+          <span className={styles.reviewCtaTitle}>
+            <T en="Dined with us?" ru="Были у нас?" />
+          </span>
+          <T en="Tell other travellers what you thought — it means a lot to our small team." ru="Расскажите другим путешественникам о своих впечатлениях — для нашей небольшой команды это очень важно." />
+        </p>
+        <Button href={googleReviewsUrl} variant="dark" brand="google" hover="orange" arrow>
+          <T en="WRITE A GOOGLE REVIEW" ru="НАПИСАТЬ ОТЗЫВ В GOOGLE" />
+        </Button>
       </div>
     </Section>
   );

@@ -24,8 +24,8 @@ export function HomeHero() {
       }
       actions={
         <>
-          <Button to="/#menu" variant="orange">
-            <T en="EXPLORE THE SEAFOOD" ru="МЕНЮ МОРЕПРОДУКТОВ" />
+          <Button to="/#reviews" variant="orange" brand="google" hover="teal">
+            <T en="LEAVE A GOOGLE REVIEW" ru="ОСТАВИТЬ ОТЗЫВ В GOOGLE" />
           </Button>
           <Button to="/reservations" variant="cream" icon="calendar" hover="teal">
             <T en="RESERVE A TABLE" ru="ЗАБРОНИРОВАТЬ СТОЛИК" />
