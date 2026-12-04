@@ -27,8 +27,8 @@ export const pages = {
     path: '/',
     title: { en: 'Seasalt Bistro — Fresh seafood in Unawatuna, Sri Lanka', ru: 'Seasalt Bistro — свежие морепродукты в Унаватуне' },
     description: {
-      en: 'Beachside seafood restaurant in Unawatuna, Sri Lanka. Fresh catch from the morning boats, the seafood canoe, breakfast and coffee from 08:00. Open daily 08:00–22:00.',
-      ru: 'Ресторан морепродуктов у пляжа в Унаватуне, Шри-Ланка. Свежий улов с утренних лодок, рыбное каноэ, завтраки и кофе с 08:00. Ежедневно 08:00–22:00.',
+      en: 'Beachside seafood restaurant in Unawatuna, Sri Lanka. Fresh catch from the morning boats, the seafood canoe, breakfast and coffee from 08:00. Open daily 08:00–23:00.',
+      ru: 'Ресторан морепродуктов у пляжа в Унаватуне, Шри-Ланка. Свежий улов с утренних лодок, рыбное каноэ, завтраки и кофе с 08:00. Ежедневно 08:00–23:00.',
     },
   },
   menu: {
@@ -98,7 +98,7 @@ export function restaurantJsonLd(): Record<string, unknown> {
     geo: { '@type': 'GeoCoordinates', latitude: site.location.lat, longitude: site.location.lng },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${site.location.lat},${site.location.lng}`,
     openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: '08:00', closes: '22:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: '08:00', closes: '23:00' },
     ],
     servesCuisine: ['Seafood', 'Sri Lankan', 'Breakfast'],
     priceRange: menuPriceRange(),

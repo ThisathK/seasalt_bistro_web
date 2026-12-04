@@ -17,8 +17,8 @@ export const faq: FaqItem[] = [
   {
     question: { en: 'What are your opening hours?', ru: 'Когда вы открыты?' },
     answer: {
-      en: `We're open every day from 08:00 to 22:00. Breakfast is served until ${breakfast.servedUntil}, and the full menu runs from ${fullMenu.from} until close.`,
-      ru: `Мы открыты каждый день с 08:00 до 22:00. Завтраки подаём до ${breakfast.servedUntil}, полное меню — с ${fullMenu.from} до закрытия.`,
+      en: `We're open every day from 08:00 to 23:00. Breakfast is served until ${breakfast.servedUntil}, and the full menu runs from ${fullMenu.from} until close.`,
+      ru: `Мы открыты каждый день с 08:00 до 23:00. Завтраки подаём до ${breakfast.servedUntil}, полное меню — с ${fullMenu.from} до закрытия.`,
     },
   },
   {
@@ -38,8 +38,8 @@ export const faq: FaqItem[] = [
   {
     question: { en: 'Can you host large groups and tour buses?', ru: 'Принимаете ли вы большие группы и туристические автобусы?' },
     answer: {
-      en: 'Yes. Tables are for up to 14 guests; for 15 or more, use the group booking form on the Reservations page and let us know your arrival time (08:00–21:30) and group or tour name.',
-      ru: 'Да. Столики — до 14 гостей; для групп от 15 человек используйте форму группового бронирования и укажите время прибытия (08:00–21:30) и название группы или тура.',
+      en: 'Yes. Tables are for up to 14 guests; for 15 or more, use the group booking form on the Reservations page and let us know your arrival time (08:00–22:30) and group or tour name.',
+      ru: 'Да. Столики — до 14 гостей; для групп от 15 человек используйте форму группового бронирования и укажите время прибытия (08:00–22:30) и название группы или тура.',
     },
   },
   {

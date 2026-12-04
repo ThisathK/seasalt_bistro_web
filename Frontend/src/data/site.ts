@@ -10,15 +10,15 @@ export const site = {
   phoneHref: 'tel:+94773880068',
   whatsappNumber: WHATSAPP_NUMBER,
   address: { en: 'Gurukandage Watta, Unawatuna, Sri Lanka', ru: 'Ганахена, Унаватуна, Шри-Ланка' } as Bilingual,
-  hours: { en: 'Daily, 08:00 – 22:00', ru: 'Ежедневно, 08:00 – 22:00' } as Bilingual,
+  hours: { en: 'Daily, 08:00 – 23:00', ru: 'Ежедневно, 08:00 – 23:00' } as Bilingual,
   /**
    * Bookable time windows for the table form (24h "HH:MM").
-   * Open 08:00–22:00; breakfast is served until 11:00, then the full menu.
+   * Open 08:00–23:00; breakfast is served until 11:00, then the full menu.
    * `last` is the latest arrival we accept for that menu.
    */
   service: {
     breakfast: { from: '08:00', last: '10:30', servedUntil: '11:00' },
-    fullMenu: { from: '11:00', last: '21:30', servedUntil: '22:00' },
+    fullMenu: { from: '11:00', last: '22:30', servedUntil: '23:00' },
   },
   /** Restaurant location (Unawatuna). */
   location: { lat: 6.008183022159674, lng: 80.25250773788174 },

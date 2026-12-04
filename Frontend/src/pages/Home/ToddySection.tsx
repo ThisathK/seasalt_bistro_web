@@ -69,7 +69,7 @@ export function ToddySection() {
               </span>
               <div>
                 <h3 className={styles.offerTitle}>
-                  <T en="Happy hours · 11 am & 11 pm" ru="Счастливые часы · 11:00 и 23:00" />
+                  <T en="Happy hours · 11 am – 11 pm" ru="Счастливые часы · 11:00 – 23:00" />
                 </h3>
                 <p className={styles.offerText}>
                   <T
