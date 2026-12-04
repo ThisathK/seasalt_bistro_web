@@ -15,8 +15,116 @@
   color: var(--color-text-body);
 }
 
+/* ---------- Carousel ---------- */
+/* Horizontal scroller with snap points: swipe on touch, arrows/dots elsewhere */
+.track {
+  position: relative; /* slides' offsetLeft is measured from here */
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* room for the card shadow, which the scroller would otherwise clip */
+  padding-bottom: 44px;
+  margin-bottom: -44px;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.controls {
+  position: relative; /* above the track's shadow padding, which overlaps it */
+  z-index: 1;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+  cursor: pointer;
+  transition:
+    width var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+.dot:hover {
+  background: var(--color-apricot);
+}
+.dotActive,
+.dotActive:hover {
+  width: 30px;
+  background: var(--color-orange);
+}
+.dot:focus-visible,
+.arrow:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+.count {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-label);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+.arrow:hover:not(:disabled) {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+}
+.arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
 /* ---------- Event card ---------- */
 .card {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   overflow: hidden;
@@ -56,6 +164,7 @@
 }
 
 .body {
+  position: relative;
   align-self: center;
   padding: 72px 64px;
 }
@@ -133,6 +242,55 @@
   color: var(--color-on-dark-quiet);
 }
 
+/* ---------- Christmas card: festive red instead of the site's dark brown ---------- */
+.christmas {
+  --xmas-red: #8c1c1f;
+  --xmas-deep: #5e0f12;
+  --xmas-gold: #f3c66b;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(243, 198, 107, 0.2), transparent 45%),
+    radial-gradient(rgba(255, 255, 255, 0.11) 1.5px, transparent 1.6px) 0 0 / 34px 34px,
+    linear-gradient(160deg, var(--xmas-red) 0%, var(--xmas-deep) 100%);
+  color: #fff8ef;
+  box-shadow: 0 30px 60px -30px rgba(94, 15, 18, 0.65);
+}
+.christmas .live {
+  background: #fff8ef;
+  color: var(--xmas-red);
+}
+.christmas .liveDot {
+  background: var(--xmas-red);
+}
+.christmas .kicker,
+.christmas .factLabel {
+  color: var(--xmas-gold);
+}
+.christmas .desc {
+  color: rgba(255, 248, 239, 0.86);
+}
+.christmas .fact {
+  border-color: rgba(243, 198, 107, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+}
+.christmas .factValue {
+  color: #fff8ef;
+}
+.christmas .factSub,
+.christmas .note {
+  color: rgba(255, 248, 239, 0.72);
+}
+
+.ornament {
+  position: absolute;
+  top: 36px;
+  right: 40px;
+  width: 92px;
+  height: 92px;
+  color: var(--xmas-gold);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .body {
@@ -160,8 +318,33 @@
   .head {
     margin-bottom: 32px;
   }
+  .track {
+    gap: 14px;
+  }
+  /* Let the next card peek in so it's clear the row swipes */
   .card {
+    flex-basis: 88%;
     border-radius: var(--radius-card);
+  }
+  .controls {
+    margin-top: 20px;
+    gap: 14px;
+  }
+  .count {
+    display: none;
+  }
+  .dots {
+    flex: 1 1 auto;
+  }
+  .arrow {
+    width: 46px;
+    height: 46px;
+  }
+  .ornament {
+    top: 22px;
+    right: 22px;
+    width: 64px;
+    height: 64px;
   }
   .media {
     height: 380px;

@@ -12,6 +12,7 @@ import { PillarsBand } from './PillarsBand';
 import { ReviewsSection } from './ReviewsSection';
 import { Snowfall } from './Snowfall';
 import { StorySection } from './StorySection';
+import { ToddySection } from './ToddySection';
 import { VisitSection } from './VisitSection';
 
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
       <CanoeSection />
       <MenuPreview />
       <EventsSection />
+      <ToddySection />
       <PillarsBand />
       <MorningsSection />
       <GallerySection />

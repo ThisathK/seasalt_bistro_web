@@ -1,0 +1,229 @@
+.toddy {
+  margin-bottom: var(--section-lg);
+}
+
+/* Coconut plantation photo, faded right back behind the copy */
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.bgFade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 241, 208, 0.75) 0%,
+    rgba(255, 241, 208, 0.35) 55%,
+    rgba(255, 241, 208, 0.15) 100%
+  );
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 64px;
+}
+
+.copy {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.lead {
+  margin-top: 28px;
+  max-width: 540px;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-relaxed);
+  color: var(--color-text-body);
+}
+
+/* ---------- Offers ---------- */
+.offers {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 560px;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: 22px;
+  background: rgba(255, 250, 234, 0.88);
+  border: 1px solid var(--color-butter-line);
+  box-shadow: 0 12px 26px -18px rgba(46, 31, 20, 0.35);
+}
+
+.offerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--color-teal-light);
+  color: var(--color-teal-ink);
+}
+
+.offerTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-item);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.offerText {
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.price {
+  align-self: center;
+  padding: 8px 14px;
+  font-size: var(--fs-label-sm);
+}
+
+/* ---------- Toddy, honey & cinnamon ---------- */
+.specialLabel {
+  margin-top: 36px;
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-eyebrow);
+  color: var(--color-amber-ink);
+}
+
+.ingredients {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 560px;
+}
+
+.ingredient {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line-strong);
+}
+
+.ingredientTitle {
+  font-family: var(--font-serif);
+  font-size: var(--fs-item);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.ingredientText {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Photos ---------- */
+.photos {
+  position: relative;
+  flex: 1 1 480px;
+  min-width: 0;
+  padding-bottom: 120px;
+}
+
+.tapper {
+  height: 520px;
+}
+
+.pot {
+  position: absolute;
+  left: -28px;
+  bottom: 0;
+  width: 42%;
+  max-width: 240px;
+  height: 300px;
+  border: 6px solid var(--color-cream);
+}
+
+.caption {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  max-width: 52%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-sub);
+  line-height: 1.1;
+  text-align: right;
+  color: var(--color-teal-ink);
+}
+
+@media (max-width: 1100px) {
+  .pot {
+    left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    gap: 40px;
+  }
+  .lead {
+    font-size: 17px;
+  }
+  .offer {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px;
+    gap: 14px;
+  }
+  .price {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .ingredients {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ingredient {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+  }
+  .ingredientText {
+    text-align: right;
+  }
+  .photos {
+    padding-bottom: 96px;
+  }
+  .tapper {
+    height: 300px;
+  }
+  .pot {
+    width: 44%;
+    height: 200px;
+    border-width: 4px;
+  }
+  .caption {
+    bottom: 36px;
+    font-size: 21px;
+  }
+}

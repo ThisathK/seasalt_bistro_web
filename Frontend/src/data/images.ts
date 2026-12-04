@@ -11,6 +11,7 @@ import canoeNight from '../assets/images/canoe-night.webp';
 import carbonara from '../assets/images/carbonara.webp';
 import chickenSoup from '../assets/images/chicken-soup.webp';
 import coachBus from '../assets/images/coach-bus.webp';
+import coconutPlantation from '../assets/images/coconut-plantation.webp';
 import cooler from '../assets/images/fresh-fruit-cooler.webp';
 import coupleDining from '../assets/images/couple-dining.webp';
 import crabCurry from '../assets/images/crab-curry.webp';
@@ -24,6 +25,8 @@ import grilledFishCandlelit from '../assets/images/grilled-fish-candlelit.webp';
 import guestCocktail from '../assets/images/guest-cocktail.webp';
 import guestsThumbsUp from '../assets/images/guests-thumbs-up.webp';
 import heroDiningRoom from '../assets/images/hero-dining-room.webp';
+import liveMusicAcoustic from '../assets/images/live-music-acoustic.webp';
+import liveMusicSinger from '../assets/images/live-music-singer.webp';
 import lobsterSalad from '../assets/images/lobster-salad.webp';
 import lobsterTails from '../assets/images/lobster-tails.webp';
 import lobsterThermidor from '../assets/images/lobster-thermidor.webp';
@@ -41,6 +44,8 @@ import seafoodKottu from '../assets/images/seafood-kottu.webp';
 import seafoodSalad from '../assets/images/seafood-salad.webp';
 import storyBg from '../assets/images/aerial-beach-waves.webp';
 import teriyakiBowl from '../assets/images/teriyaki-bowl.webp';
+import toddyClayPot from '../assets/images/toddy-clay-pot.webp';
+import toddyTapper from '../assets/images/toddy-tapper.webp';
 import tunaBowl from '../assets/images/tuna-bowl.webp';
 import oceanLoop from '../assets/video/ocean-loop.mp4';
 
@@ -62,6 +67,7 @@ export const img = {
   carbonara,
   chickenSoup,
   coachBus,
+  coconutPlantation,
   cooler,
   coupleDining,
   crabCurry,
@@ -75,6 +81,8 @@ export const img = {
   guestCocktail,
   guestsThumbsUp,
   heroDiningRoom,
+  liveMusicAcoustic,
+  liveMusicSinger,
   lobsterSalad,
   lobsterTails,
   lobsterThermidor,
@@ -91,6 +99,8 @@ export const img = {
   seafoodSalad,
   storyBg,
   teriyakiBowl,
+  toddyClayPot,
+  toddyTapper,
   tunaBowl,
 };
 
