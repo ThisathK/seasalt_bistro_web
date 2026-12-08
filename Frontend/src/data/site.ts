@@ -1,13 +1,13 @@
 import type { Bilingual } from '../i18n/context';
 
 /** WhatsApp number in international format, digits only (94 = Sri Lanka). Every WhatsApp link uses this. */
-const WHATSAPP_NUMBER = '94773880068';
+const WHATSAPP_NUMBER = '94743171953';
 
 /** Contact details. */
 export const site = {
   name: 'Seasalt Bistro',
-  phoneDisplay: '+94 77 388 0068',
-  phoneHref: 'tel:+94773880068',
+  phoneDisplay: '+94 74 317 1953',
+  phoneHref: 'tel:+94743171953',
   whatsappNumber: WHATSAPP_NUMBER,
   address: { en: 'Gurukandage Watta, Unawatuna, Sri Lanka', ru: 'Ганахена, Унаватуна, Шри-Ланка' } as Bilingual,
   hours: { en: 'Daily, 08:00 – 23:00', ru: 'Ежедневно, 08:00 – 23:00' } as Bilingual,
