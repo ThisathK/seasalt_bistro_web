@@ -33,6 +33,7 @@ import lobsterThermidor from '../assets/images/lobster-thermidor.webp';
 import lobstersHeld from '../assets/images/lobsters-held.webp';
 import logo from '../assets/images/seasalt-bistro-logo.webp';
 import mahiMahi from '../assets/images/mahi-mahi.webp';
+import octopusSalad from '../assets/images/octopus-salad.webp';
 import margheritaPizza from '../assets/images/margherita-pizza.webp';
 import oceanPoster from '../assets/images/ocean-waves-poster.webp';
 import parfait from '../assets/images/parfait.webp';
@@ -89,6 +90,7 @@ export const img = {
   lobstersHeld,
   logo,
   mahiMahi,
+  octopusSalad,
   margheritaPizza,
   oceanPoster,
   parfait,

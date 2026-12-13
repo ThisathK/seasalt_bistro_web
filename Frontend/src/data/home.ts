@@ -62,15 +62,15 @@ export const dishes: Dish[] = [
     description: { en: 'Tuna, mango, avocado, barley, gherkin', ru: 'Тунец, манго, авокадо, перловка, корнишоны' },
     price: lkr('2,800'),
     image: img.tunaBowl,
+    imagePosition: '50% 72%',
+    imageScale: 1.45,
   },
   {
     categories: ['sea', 'salads'],
     name: { en: 'Octopus Salad', ru: 'Салат с осьминогом' },
     description: { en: 'Grilled octopus, leaves, herbs', ru: 'Осьминог на гриле, зелень, травы' },
     price: lkr('2,300'),
-    image: img.seafoodSalad,
-    imagePosition: '50% 100%',
-    imageScale: 1.35,
+    image: img.octopusSalad,
   },
   {
     categories: ['sea', 'grill'],
