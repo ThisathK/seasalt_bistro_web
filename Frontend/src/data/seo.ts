@@ -25,10 +25,10 @@ export interface PageMeta {
 export const pages = {
   home: {
     path: '/',
-    title: { en: 'Seasalt Bistro — Fresh seafood in Unawatuna, Sri Lanka', ru: 'Seasalt Bistro — свежие морепродукты в Унаватуне' },
+    title: { en: 'Seasalt Bistro — One of Unawatuna’s best seafood restaurants', ru: 'Seasalt Bistro — один из лучших рыбных ресторанов Унаватуны' },
     description: {
-      en: 'Beachside seafood restaurant in Unawatuna, Sri Lanka. Fresh catch from the morning boats, the seafood canoe, breakfast and coffee from 08:00. Open daily 08:00–23:00.',
-      ru: 'Ресторан морепродуктов у пляжа в Унаватуне, Шри-Ланка. Свежий улов с утренних лодок, рыбное каноэ, завтраки и кофе с 08:00. Ежедневно 08:00–23:00.',
+      en: 'One of the best seafood restaurants in Unawatuna, Sri Lanka, just across the road from the beach. Fresh catch from the morning boats, the seafood canoe, breakfast and coffee from 08:00. Open daily 08:00–23:00.',
+      ru: 'Один из лучших ресторанов морепродуктов в Унаватуне, Шри-Ланка, через дорогу от пляжа. Свежий улов с утренних лодок, рыбное каноэ, завтраки и кофе с 08:00. Ежедневно 08:00–23:00.',
     },
   },
   menu: {

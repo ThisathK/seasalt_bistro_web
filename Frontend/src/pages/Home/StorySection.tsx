@@ -34,8 +34,8 @@ export function StorySection() {
           <WaveDivider />
           <p className={styles.lead}>
             <T
-              en="Seafood from the morning boats, cooked over open flame and served beneath woven lanterns — just across the road from the beach. Come for lunch in the shade, stay for the sunset."
-              ru="Морепродукты с утренних лодок, приготовленные на открытом огне и поданные под плетёными фонарями — через дорогу от пляжа. Приходите на обед в тени и оставайтесь до заката."
+              en="One of the best seafood restaurants in Unawatuna: seafood from the morning boats, cooked over open flame and served beneath woven lanterns — just across the road from the beach. Come for lunch in the shade, stay for the sunset."
+              ru="Один из лучших ресторанов морепродуктов в Унаватуне: улов с утренних лодок, приготовленный на открытом огне и поданный под плетёными фонарями — через дорогу от пляжа. Приходите на обед в тени и оставайтесь до заката."
             />
           </p>
           <div className={styles.facts}>
