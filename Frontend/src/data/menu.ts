@@ -141,7 +141,7 @@ export const menuCategories: MenuCategory[] = [
   {
     id: 'bowls',
     title: { en: 'Healthy Bowls', ru: 'Полезные боулы' },
-    image: { src: img.teriyakiBowl, alt: 'Teriyaki chicken bowl with mango and avocado', position: '50% 75%' },
+    image: { src: img.tunaBowl, alt: 'Tuna Sunshine Bowl with mango, avocado and fresh greens', position: '50% 70%' },
     items: [
       item('Teriyaki Chicken Bowl', 'Red rice, cucumber, mango, avocado, honey mustard', '2,800'),
       item('Prawn Bowl', 'Barley, prawns, avocado, passion fruit mango sauce', '3,000'),

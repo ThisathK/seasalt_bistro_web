@@ -1,4 +1,5 @@
 import { useSyncExternalStore, type CSSProperties } from 'react';
+import snowflakeIcon from '../../assets/icons/snowflake.webp';
 import styles from './Snowfall.module.css';
 
 /**
@@ -30,10 +31,18 @@ function seeded(seed: number) {
 }
 
 const FLAKE_COUNT = 36;
+/**
+ * About 10% of flakes use the snowflake image instead of a dot. Picked so that
+ * half of them stay visible on phones too, where every 2nd flake is hidden.
+ */
+const ICON_FLAKES = new Set([0, 9, 20, 29]);
 const rand = seeded(1224);
-const flakes = Array.from({ length: FLAKE_COUNT }, () => {
-  const size = 2 + rand() * 3.5; // 2–5.5px
+const flakes = Array.from({ length: FLAKE_COUNT }, (_, i) => {
+  const icon = ICON_FLAKES.has(i);
+  const size = icon ? 12 + rand() * 6 : 2 + rand() * 3.5; // icons 12–18px, dots 2–5.5px
   return {
+    icon,
+    style: {
     '--x': `${(rand() * 100).toFixed(2)}vw`,
     '--size': `${size.toFixed(1)}px`,
     '--opacity': (0.35 + rand() * 0.45).toFixed(2),
@@ -41,7 +50,9 @@ const flakes = Array.from({ length: FLAKE_COUNT }, () => {
     '--delay': `${(-rand() * 28).toFixed(1)}s`, // negative: already mid-fall on load
     '--sway': `${(12 + rand() * 26).toFixed(0)}px`,
     '--sway-dur': `${(3.5 + rand() * 3).toFixed(1)}s`,
-  } as CSSProperties;
+    '--spin-dur': `${(8 + rand() * 8).toFixed(1)}s`,
+    } as CSSProperties,
+  };
 });
 
 export function Snowfall() {
@@ -51,9 +62,15 @@ export function Snowfall() {
 
   return (
     <div aria-hidden="true" className={styles.snow}>
-      {flakes.map((style, i) => (
+      {flakes.map(({ icon, style }, i) => (
         <span key={i} className={styles.flake} style={style}>
-          <span className={styles.dot} />
+          {icon ? (
+            <span className={styles.sway}>
+              <img src={snowflakeIcon} alt="" width={64} height={64} className={styles.icon} />
+            </span>
+          ) : (
+            <span className={styles.dot} />
+          )}
         </span>
       ))}
     </div>

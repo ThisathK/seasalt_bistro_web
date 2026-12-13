@@ -29,6 +29,28 @@
   animation: sway var(--sway-dur) ease-in-out var(--delay) infinite alternate;
 }
 
+/* Snowflake-image flakes: sway like the dots and turn slowly */
+.sway {
+  display: block;
+  animation: sway var(--sway-dur) ease-in-out var(--delay) infinite alternate;
+}
+
+.icon {
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  opacity: var(--opacity);
+  /* the source image is blue: turn it white, with the same faint edge as the dots */
+  filter: brightness(0) invert(1) drop-shadow(0 0 2px rgba(46, 31, 20, 0.3));
+  animation: spin var(--spin-dur) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes fall {
   to {
     transform: translate3d(0, calc(100vh + 24px), 0);
