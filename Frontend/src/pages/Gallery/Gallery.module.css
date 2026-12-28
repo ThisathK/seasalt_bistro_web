@@ -1,0 +1,291 @@
+/* ---------- Section jump chips (same look as the menu's) ---------- */
+.intro {
+  padding-top: 64px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.chip,
+.chip:hover {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  font-family: var(--font-label);
+  font-size: var(--fs-label-sm);
+  letter-spacing: var(--ls-nav);
+  color: var(--color-ink);
+  box-shadow: 0 8px 18px -12px rgba(46, 31, 20, 0.35);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.chip:hover,
+.chip:focus-visible {
+  background: var(--color-orange);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Photo groups ---------- */
+.body {
+  padding-top: 24px;
+  padding-bottom: var(--section-md);
+}
+
+.group {
+  padding-top: 72px;
+  scroll-margin-top: 96px;
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 32px;
+  margin-bottom: 32px;
+}
+
+.groupIntro {
+  max-width: 420px;
+  color: var(--color-text-body);
+}
+
+/* Masonry: photos keep their own shape, columns balance the heights */
+.masonry {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 3 280px;
+  column-gap: 18px;
+}
+
+.item {
+  break-inside: avoid;
+  margin-bottom: 18px;
+}
+
+.tile {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-ink-hero);
+  box-shadow: var(--shadow-photo);
+  cursor: zoom-in;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+
+.tileImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms var(--ease), opacity var(--dur) var(--ease);
+}
+
+.tile:hover .tileImg {
+  transform: scale(1.04);
+}
+
+/* ---------- Reserve CTA ---------- */
+.cta {
+  margin-top: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 40px;
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.ctaText {
+  margin-top: 6px;
+  font-size: var(--fs-small);
+  color: var(--color-on-dark-muted);
+}
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(20, 13, 7, 0.97);
+  color: var(--color-on-dark);
+}
+
+.lightbox::backdrop {
+  background: rgba(20, 13, 7, 0.6);
+}
+
+.lightboxFigure {
+  position: absolute;
+  inset: 64px 88px 24px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.lightboxImg {
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  min-height: 0;
+  flex: 0 1 auto;
+  object-fit: contain;
+  border-radius: var(--radius-input);
+  pointer-events: auto;
+}
+
+.lightboxCaption {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  max-width: 720px;
+  font-size: var(--fs-small);
+  color: var(--color-on-dark-muted);
+  text-align: center;
+}
+
+.lightboxCount {
+  flex: none;
+  font-family: var(--font-label);
+  letter-spacing: 0.18em;
+  color: var(--color-apricot);
+}
+
+.lbButton {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 250, 234, 0.25);
+  border-radius: 50%;
+  background: rgba(255, 250, 234, 0.08);
+  color: var(--color-on-dark);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.lbButton:hover,
+.lbButton:focus-visible {
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-on-accent);
+}
+
+.lbClose {
+  top: 16px;
+  right: 16px;
+}
+
+.lbPrev,
+.lbNext {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.lbPrev {
+  left: 20px;
+}
+
+.lbNext {
+  right: 20px;
+}
+
+.flip {
+  transform: scaleX(-1);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .intro {
+    padding-top: 40px;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 16px;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+  .chip {
+    flex: none;
+  }
+  .group {
+    padding-top: 48px;
+  }
+  .groupHead {
+    margin-bottom: 22px;
+  }
+  .masonry {
+    columns: 2;
+    column-gap: 10px;
+  }
+  .item {
+    margin-bottom: 10px;
+  }
+  .tile {
+    border-radius: var(--radius-chip);
+  }
+  .cta {
+    margin-top: 48px;
+    padding: 28px 24px;
+  }
+  .ctaTitle {
+    font-size: 28px;
+  }
+  /* Phone viewer: photo uses the full width, arrows sit along the bottom */
+  .lightboxFigure {
+    inset: 72px 12px 96px;
+  }
+  .lbPrev,
+  .lbNext {
+    top: auto;
+    bottom: 24px;
+    translate: none;
+  }
+  .lbPrev {
+    left: calc(50% - 64px);
+  }
+  .lbNext {
+    right: calc(50% - 64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .tileImg {
+    transform: none;
+  }
+}

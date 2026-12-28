@@ -47,6 +47,14 @@ export const pages = {
       ru: 'Забронируйте столик в Seasalt Bistro в Унаватуне на завтрак или ужин, или групповое бронирование для тура. Подтверждение в WhatsApp: +94 77 388 0068.',
     },
   },
+  gallery: {
+    path: '/gallery',
+    title: { en: 'Gallery — Seasalt Bistro, Unawatuna', ru: 'Галерея — Seasalt Bistro, Унаватуна' },
+    description: {
+      en: 'Photos from Seasalt Bistro in Unawatuna: live acoustic music nights, our guests, fresh seafood, lobster, Sri Lankan dishes and desserts, just across the road from the beach.',
+      ru: 'Фото Seasalt Bistro в Унаватуне: вечера живой акустической музыки, наши гости, свежие морепродукты, лобстеры, шри-ланкийские блюда и десерты — через дорогу от пляжа.',
+    },
+  },
   notFound: {
     path: '/404',
     title: { en: 'Page not found — Seasalt Bistro', ru: 'Страница не найдена — Seasalt Bistro' },
@@ -59,7 +67,7 @@ export const pages = {
 } satisfies Record<string, PageMeta>;
 
 /** Routes that are prerendered and listed in the sitemap. */
-export const indexablePages: PageMeta[] = [pages.home, pages.menu, pages.reservations];
+export const indexablePages: PageMeta[] = [pages.home, pages.menu, pages.gallery, pages.reservations];
 
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === '/' ? '/' : path}`;
 

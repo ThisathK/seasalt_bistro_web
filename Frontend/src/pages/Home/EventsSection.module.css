@@ -367,3 +367,8 @@
     flex: 1 1 100%;
   }
 }
+
+/* Only one event: no next card to peek at, so it takes the full width */
+.single > .card {
+  flex-basis: 100%;
+}

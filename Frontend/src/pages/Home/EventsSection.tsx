@@ -57,37 +57,40 @@ export function EventsSection() {
       </div>
 
       <div className={styles.carousel} role="region" aria-roledescription="carousel" aria-label={t({ en: 'Upcoming events', ru: 'Ближайшие события' })} {...reveal(80)}>
-        <div ref={trackRef} className={styles.track} onScroll={onScroll}>
+        <div ref={trackRef} className={[styles.track, events.length === 1 && styles.single].filter(Boolean).join(' ')} onScroll={onScroll}>
           {events.map((ev, i) => (
             <EventCard key={ev.id} ev={ev} index={i} total={events.length} />
           ))}
         </div>
 
-        <div className={styles.controls}>
-          <div className={styles.dots}>
-            {events.map((ev, i) => (
-              <button
-                key={ev.id}
-                type="button"
-                className={[styles.dot, i === active && styles.dotActive].filter(Boolean).join(' ')}
-                aria-label={`${t(ev.name)} (${i + 1} / ${events.length})`}
-                aria-current={i === active ? 'true' : undefined}
-                onClick={() => goTo(i)}
-              />
-            ))}
+        {/* Arrows and dots only when there is more than one event to slide to */}
+        {events.length > 1 && (
+          <div className={styles.controls}>
+            <div className={styles.dots}>
+              {events.map((ev, i) => (
+                <button
+                  key={ev.id}
+                  type="button"
+                  className={[styles.dot, i === active && styles.dotActive].filter(Boolean).join(' ')}
+                  aria-label={`${t(ev.name)} (${i + 1} / ${events.length})`}
+                  aria-current={i === active ? 'true' : undefined}
+                  onClick={() => goTo(i)}
+                />
+              ))}
+            </div>
+            <span className={styles.count} aria-live="polite">
+              {active + 1} / {events.length} · {t(events[active].name)}
+            </span>
+            <div className={styles.arrows}>
+              <button type="button" className={styles.arrow} aria-label={t({ en: 'Previous event', ru: 'Предыдущее событие' })} disabled={active === 0} onClick={() => goTo(active - 1)}>
+                <Icon name="arrowRight" size={20} className={styles.flip} />
+              </button>
+              <button type="button" className={styles.arrow} aria-label={t({ en: 'Next event', ru: 'Следующее событие' })} disabled={active === events.length - 1} onClick={() => goTo(active + 1)}>
+                <Icon name="arrowRight" size={20} />
+              </button>
+            </div>
           </div>
-          <span className={styles.count} aria-live="polite">
-            {active + 1} / {events.length} · {t(events[active].name)}
-          </span>
-          <div className={styles.arrows}>
-            <button type="button" className={styles.arrow} aria-label={t({ en: 'Previous event', ru: 'Предыдущее событие' })} disabled={active === 0} onClick={() => goTo(active - 1)}>
-              <Icon name="arrowRight" size={20} className={styles.flip} />
-            </button>
-            <button type="button" className={styles.arrow} aria-label={t({ en: 'Next event', ru: 'Следующее событие' })} disabled={active === events.length - 1} onClick={() => goTo(active + 1)}>
-              <Icon name="arrowRight" size={20} />
-            </button>
-          </div>
-        </div>
+        )}
       </div>
     </Section>
   );

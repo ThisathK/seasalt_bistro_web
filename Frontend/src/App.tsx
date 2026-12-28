@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { LanguageProvider } from './i18n/LanguageContext';
+import Gallery from './pages/Gallery/Gallery';
 import Home from './pages/Home/Home';
 import Menu from './pages/Menu/Menu';
 import NotFound from './pages/NotFound/NotFound';
@@ -18,6 +19,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="menu" element={<Menu />} />
           <Route path="reservations" element={<Reservations />} />
+          <Route path="gallery" element={<Gallery />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

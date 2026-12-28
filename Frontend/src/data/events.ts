@@ -1,5 +1,4 @@
 import liveMusicAcoustic from '../assets/images/live-music-acoustic.webp';
-import liveMusicSinger from '../assets/images/live-music-singer.webp';
 import type { Bilingual } from '../i18n/context';
 
 /** A fact tile: a main line and a smaller second line. */
@@ -39,27 +38,6 @@ const openToAll: Fact = { main: { en: 'Open to all', ru: 'Для всех' }, su
  * one shows first), and the schema.org Event data. Edit or reorder freely.
  */
 export const events: SeasaltEvent[] = [
-  {
-    id: 'christmas-live-music',
-    theme: 'christmas',
-    tag: { en: 'CHRISTMAS DAY', ru: 'РОЖДЕСТВО' },
-    kicker: { en: 'LIVE MUSIC · SPECIAL EVENT', ru: 'ЖИВАЯ МУЗЫКА · ОСОБЫЙ ВЕЧЕР' },
-    name: { en: 'Christmas Night Live', ru: 'Рождественский вечер вживую' },
-    description: {
-      en: 'Celebrate Christmas Day by the sea. A live singer and band, festive favourites and a long seafood dinner under the lanterns — bring the whole table.',
-      ru: 'Встречайте Рождество у моря: живой вокал и группа, праздничные хиты и долгий ужин из морепродуктов под фонарями — приходите всей компанией.',
-    },
-    image: liveMusicSinger,
-    imageAlt: 'A singer in a dark suit performing live with a band behind him',
-    imagePosition: '50% 25%',
-    startDate: '2026-12-25T20:00:00+05:30',
-    schemaType: 'MusicEvent',
-    when: { main: { en: 'Christmas Day', ru: 'Рождество' }, sub: { en: 'Fri, 25 December', ru: 'Пт, 25 декабря' } },
-    showtime: { main: { en: '20:00', ru: '20:00' }, sub: { en: '8:00 pm', ru: '8 вечера' } },
-    entry: openToAll,
-    cta: { en: 'BOOK FOR CHRISTMAS', ru: 'ЗАБРОНИРОВАТЬ НА РОЖДЕСТВО' },
-    note: { en: 'Christmas tables fill fast — book early.', ru: 'Столики на Рождество разбирают быстро.' },
-  },
   {
     id: 'new-year-live-music',
     theme: 'default',

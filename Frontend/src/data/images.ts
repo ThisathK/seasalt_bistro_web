@@ -24,6 +24,16 @@ import glazedLobster from '../assets/images/glazed-lobster.webp';
 import grilledFishCandlelit from '../assets/images/grilled-fish-candlelit.webp';
 import guestCocktail from '../assets/images/guest-cocktail.webp';
 import guestsThumbsUp from '../assets/images/guests-thumbs-up.webp';
+// Live music night, 28 Dec 2026 — UI/Images/Live music - seasalt bistro/
+import guestsCoupleDrinks from '../assets/images/guests-couple-drinks.webp';
+import guestPhotoMoment from '../assets/images/guest-photo-moment.webp';
+import liveMusicAtTheMic from '../assets/images/live-music-at-the-mic.webp';
+import liveMusicDiningRoom from '../assets/images/live-music-dining-room.webp';
+import liveMusicDuoCloseup from '../assets/images/live-music-duo-closeup.webp';
+import liveMusicDuoEvening from '../assets/images/live-music-duo-evening.webp';
+import liveMusicDuoStanding from '../assets/images/live-music-duo-standing.webp';
+import liveMusicFullHouse from '../assets/images/live-music-full-house.webp';
+import liveMusicPortrait from '../assets/images/live-music-portrait.webp';
 import heroDiningRoom from '../assets/images/hero-dining-room.webp';
 import liveMusicAcoustic from '../assets/images/live-music-acoustic.webp';
 import liveMusicSinger from '../assets/images/live-music-singer.webp';
@@ -82,6 +92,15 @@ export const img = {
   guestCocktail,
   guestsThumbsUp,
   heroDiningRoom,
+  guestsCoupleDrinks,
+  guestPhotoMoment,
+  liveMusicAtTheMic,
+  liveMusicDiningRoom,
+  liveMusicDuoCloseup,
+  liveMusicDuoEvening,
+  liveMusicDuoStanding,
+  liveMusicFullHouse,
+  liveMusicPortrait,
   liveMusicAcoustic,
   liveMusicSinger,
   lobsterSalad,
