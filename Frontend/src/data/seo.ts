@@ -119,7 +119,8 @@ export function restaurantJsonLd(): Record<string, unknown> {
 
 /** schema.org Events for the home page "Events & nights out" carousel. */
 export function eventsJsonLd(): Record<string, unknown>[] {
-  return events.map((ev) => ({
+  // Only dated events: schema.org/Google require a startDate.
+  return events.flatMap((ev) => (ev.startDate ? [{
     '@context': 'https://schema.org',
     '@type': ev.schemaType,
     name: `${ev.name.en} at ${site.name}`,
@@ -131,7 +132,7 @@ export function eventsJsonLd(): Record<string, unknown>[] {
     url: absoluteUrl('/#events'),
     location: { '@id': `${SITE_URL}/#restaurant` },
     organizer: { '@id': `${SITE_URL}/#restaurant` },
-  }));
+  }] : []));
 }
 
 /** schema.org FAQPage — mirrors the questions shown on the home page. */
@@ -205,7 +206,7 @@ export function headTags(page: PageMeta): string {
     `<meta name="twitter:image" content="${image}" />`,
     `<script type="application/ld+json">${jsonForScript(restaurantJsonLd())}</script>`,
   ];
-  if (page.path === pages.home.path) {
+  if (page.path === pages.home.path && eventsJsonLd().length > 0) {
     tags.push(`<script type="application/ld+json">${jsonForScript(eventsJsonLd())}</script>`);
   }
   if (page.path === pages.home.path && publishedFaq.length > 0) {

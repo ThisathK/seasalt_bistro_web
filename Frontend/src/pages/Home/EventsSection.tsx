@@ -141,7 +141,7 @@ function EventCard({ ev, index, total }: { ev: SeasaltEvent; index: number; tota
             <div key={f.label.en} className={styles.fact}>
               <dt className={styles.factLabel}>{t(f.label)}</dt>
               <dd className={styles.factValue}>
-                {f.label.en === 'WHEN' ? <time dateTime={ev.startDate}>{t(f.main)}</time> : t(f.main)}
+                {f.label.en === 'WHEN' && ev.startDate ? <time dateTime={ev.startDate}>{t(f.main)}</time> : t(f.main)}
                 <span className={styles.factSub}>{t(f.sub)}</span>
               </dd>
             </div>

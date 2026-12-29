@@ -1,4 +1,4 @@
-import liveMusicAcoustic from '../assets/images/live-music-acoustic.webp';
+import liveMusicPortrait from '../assets/images/live-music-portrait.webp';
 import type { Bilingual } from '../i18n/context';
 
 /** A fact tile: a main line and a smaller second line. */
@@ -20,8 +20,12 @@ export interface SeasaltEvent {
   imageAlt: string;
   /** CSS object-position for the photo. */
   imagePosition?: string;
-  /** ISO date (or date-time in Sri Lanka time, UTC+05:30) for <time> and schema.org. */
-  startDate: string;
+  /**
+   * ISO date (or date-time in Sri Lanka time, UTC+05:30) for <time> and schema.org.
+   * Leave out for recurring nights with no fixed date — they are then not listed
+   * as a schema.org Event (Google requires a start date).
+   */
+  startDate?: string;
   /** schema.org type: DanceEvent, MusicEvent… */
   schemaType: string;
   when: Fact;
@@ -39,24 +43,23 @@ const openToAll: Fact = { main: { en: 'Open to all', ru: 'Для всех' }, su
  */
 export const events: SeasaltEvent[] = [
   {
-    id: 'new-year-live-music',
+    id: 'live-music-nights',
     theme: 'default',
     tag: { en: 'LIVE MUSIC', ru: 'ЖИВАЯ МУЗЫКА' },
-    kicker: { en: 'SPECIAL EVENT', ru: 'ОСОБЫЙ ВЕЧЕР' },
-    name: { en: "New Year's Day Live", ru: 'Новогодний вечер вживую' },
+    kicker: { en: 'ON SELECTED NIGHTS', ru: 'В ИЗБРАННЫЕ ВЕЧЕРА' },
+    name: { en: 'Live Music Nights', ru: 'Вечера живой музыки' },
     description: {
-      en: 'Start the year slowly: an easy acoustic set on New Year’s Day, cold drinks and fresh seafood, just across the road from the beach.',
-      ru: 'Начните год неспешно: акустический концерт в первый день года, прохладные напитки и свежие морепродукты через дорогу от пляжа.',
+      en: 'On selected evenings, local musicians play acoustic sets under the lanterns. Cold drinks, fresh seafood and a song for every table, just across the road from the beach.',
+      ru: 'В избранные вечера местные музыканты играют акустику под фонарями. Прохладные напитки, свежие морепродукты и песня для каждого стола — через дорогу от пляжа.',
     },
-    image: liveMusicAcoustic,
-    imageAlt: 'A musician in sunglasses singing and playing an acoustic guitar',
-    imagePosition: '50% 35%',
-    startDate: '2027-01-01T20:00:00+05:30',
+    image: liveMusicPortrait,
+    imageAlt: 'An acoustic duo playing behind a lantern-lit dining room full of guests',
+    imagePosition: '50% 40%',
     schemaType: 'MusicEvent',
-    when: { main: { en: "New Year's Day", ru: '1 января' }, sub: { en: 'Fri, 1 January', ru: 'Пт, 1 января' } },
-    showtime: { main: { en: '20:00', ru: '20:00' }, sub: { en: '8:00 pm', ru: '8 вечера' } },
+    when: { main: { en: 'Selected nights', ru: 'Избранные вечера' }, sub: { en: 'Throughout the season', ru: 'Весь сезон' } },
+    showtime: { main: { en: 'Evenings', ru: 'Вечером' }, sub: { en: 'Ask us for the next date', ru: 'Уточните ближайшую дату' } },
     entry: openToAll,
     cta: { en: 'BOOK A TABLE', ru: 'ЗАБРОНИРОВАТЬ СТОЛИК' },
-    note: { en: 'Start 2027 by the sea.', ru: 'Встречайте 2027 год у моря.' },
+    note: { en: 'Message us on WhatsApp for the next live night.', ru: 'Напишите нам в WhatsApp, чтобы узнать о следующем вечере.' },
   },
 ];
